@@ -9,3 +9,14 @@ $mobile: '(max-width: 767px), (max-aspect-ratio: 9/10)';
     @content;
   }
 }
+
+@mixin fixed-palette {
+  --dish: #000;
+  --dish-deep: #000;
+  --ground: #000;
+  --text: #2a1606;
+}
+
+@function u($n) {
+  @return calc(#{$n} * var(--u));
+}

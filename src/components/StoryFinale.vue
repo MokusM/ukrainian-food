@@ -34,7 +34,7 @@ function backToTable() {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 150px 96px 48px;
+  padding: u(150) u(96) u(48);
   background:
     radial-gradient(60% 70% at 70% 30%, var(--dish) 0%, transparent 100%),
     var(--ground);
@@ -44,22 +44,22 @@ function backToTable() {
     flex-direction: column;
     font-family: $font-display;
     font-weight: 900;
-    font-size: clamp(48px, 9vw, 150px);
+    font-size: clamp(u(48), 9vw, u(150));
     line-height: 0.95;
   }
 
   &__back {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    margin-top: 56px;
-    padding: 18px 26px;
-    font-size: 18px;
+    gap: u(14);
+    margin-top: u(56);
+    padding: u(18) u(26);
+    font-size: u(18);
     border: 1.5px solid color-mix(in srgb, var(--text) 55%, transparent);
     transition: background-color 0.3s, border-color 0.3s;
 
     svg {
-      width: 20px;
+      width: u(20);
       fill: none;
       stroke: currentColor;
       stroke-width: 1.6;
@@ -75,18 +75,18 @@ function backToTable() {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px 32px;
+    gap: u(12) u(32);
     width: 100%;
-    margin-top: 130px;
-    padding-top: 24px;
-    font-size: 15px;
+    margin-top: u(130);
+    padding-top: u(24);
+    font-size: u(15);
     border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
     opacity: 0.8;
   }
 
   &__credit {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: u(3);
     text-decoration-color: color-mix(in srgb, var(--text) 40%, transparent);
   }
 
@@ -98,7 +98,7 @@ function backToTable() {
   }
 
   @include mobile {
-    padding: 96px 22px 32px;
+    padding: u(96) u(22) u(32);
 
     &__title {
       font-size: 13vw;
@@ -106,7 +106,7 @@ function backToTable() {
 
     &__foot {
       flex-direction: column;
-      margin-top: 90px;
+      margin-top: u(90);
     }
   }
 }

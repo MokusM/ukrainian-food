@@ -23,6 +23,26 @@ let request = 0
 let last = 0
 let time = 0
 
+const sheet = 64
+const disc = 18
+const sprites = new Map()
+
+function sprite(color) {
+  if (!sprites.has(color)) {
+    const canvas = document.createElement('canvas')
+    canvas.width = sheet
+    canvas.height = sheet
+    const pen = canvas.getContext('2d')
+    pen.filter = 'blur(4px)'
+    pen.fillStyle = color
+    pen.beginPath()
+    pen.arc(sheet / 2, sheet / 2, disc, 0, Math.PI * 2)
+    pen.fill()
+    sprites.set(color, canvas)
+  }
+  return sprites.get(color)
+}
+
 const random = (min, max) => min + Math.random() * (max - min)
 const pick = (list) => list[Math.floor(Math.random() * list.length)]
 
@@ -116,14 +136,22 @@ function draw() {
     const away = item.travel && !item.leaving ? Math.hypot(item.x - item.tx, item.y - item.ty) / item.travel : 0
     const radius = item.radius * (1 + away * 1.6)
     context.globalAlpha = item.alpha * appear * Math.max(item.fade, 0)
-    context.filter = item.blurred ? 'blur(2.5px)' : 'none'
+    if (item.blurred) {
+      const half = (sheet / 2) * (radius / disc)
+      context.save()
+      context.translate(x, y)
+      context.rotate(item.angle)
+      context.scale(1, 1 / item.stretch)
+      context.drawImage(sprite(item.color), -half, -half, half * 2, half * 2)
+      context.restore()
+      continue
+    }
     context.fillStyle = item.color
     context.beginPath()
     context.ellipse(x, y, radius, radius / item.stretch, item.angle, 0, Math.PI * 2)
     context.fill()
   }
   context.globalAlpha = 1
-  context.filter = 'none'
 }
 
 function tick(now) {

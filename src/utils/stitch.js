@@ -63,20 +63,24 @@ export function ring(radius, spacing, size) {
   return d
 }
 
-export function columns(rows, cell) {
+export function columns(rows, cell, span = 1) {
   const width = rows[0].length
   const list = []
-  for (let x = 0; x < width; x++) {
+  for (let start = 0; start < width; start += span) {
+    const end = Math.min(start + span, width)
     const paths = { a: '', b: '' }
-    rows.forEach((row, y) => {
-      const ch = row[x]
-      if (!(ch in paths)) return
-      const x0 = x * cell + cell * 0.15
-      const y0 = y * cell + cell * 0.15
-      const x1 = x0 + cell * 0.7
-      const y1 = y0 + cell * 0.7
-      paths[ch] += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}M${x1.toFixed(1)} ${y0.toFixed(1)}L${x0.toFixed(1)} ${y1.toFixed(1)}`
-    })
+    for (let x = start; x < end; x++) {
+      rows.forEach((row, y) => {
+        const ch = row[x]
+        if (!(ch in paths)) return
+        const x0 = x * cell + cell * 0.15
+        const y0 = y * cell + cell * 0.15
+        const x1 = x0 + cell * 0.7
+        const y1 = y0 + cell * 0.7
+        paths[ch] += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}M${x1.toFixed(1)} ${y0.toFixed(1)}L${x0.toFixed(1)} ${y1.toFixed(1)}`
+      })
+    }
+    const x = (start + end - 1) / 2
     for (const [color, d] of Object.entries(paths)) if (d) list.push({ x, color, d })
   }
   return list

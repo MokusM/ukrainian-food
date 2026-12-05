@@ -97,7 +97,9 @@ function floatStyle(item) {
       <div :key="id" class="layer__group">
         <div v-for="item in items" :key="item.name" class="piece" :style="pieceStyle(item)">
           <div class="piece__fly">
-            <img class="piece__image" :src="item.src" alt="" draggable="false" :style="floatStyle(item)">
+            <div class="piece__float" :style="floatStyle(item)">
+              <img class="piece__image" :src="item.src" alt="" draggable="false">
+            </div>
           </div>
         </div>
       </div>
@@ -117,7 +119,7 @@ function floatStyle(item) {
     inset: 0;
   }
 
-  &--far {
+  &--far .piece__image {
     filter: blur(2.5px) brightness(0.82);
     opacity: 0.85;
   }
@@ -139,10 +141,13 @@ function floatStyle(item) {
   position: absolute;
   translate: -50% -50%;
 
+  &__float {
+    animation: float 4s ease-in-out infinite alternate;
+  }
+
   &__image {
     width: 100%;
     height: auto;
-    animation: float 4s ease-in-out infinite alternate;
   }
 }
 
@@ -157,7 +162,7 @@ function floatStyle(item) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .piece__image {
+  .piece__float {
     animation: none;
   }
 }

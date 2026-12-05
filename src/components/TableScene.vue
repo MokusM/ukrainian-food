@@ -216,8 +216,13 @@ function choose(index) {
     width: 40%;
     height: 70%;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(255, 248, 238, 0.55), rgba(255, 248, 238, 0));
-    filter: blur(10px);
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 248, 238, 0.42),
+      rgba(255, 248, 238, 0.2) 45%,
+      rgba(255, 248, 238, 0.06) 75%,
+      rgba(255, 248, 238, 0)
+    );
     opacity: 0;
     animation: steam 5.5s ease-out infinite;
 

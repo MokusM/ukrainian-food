@@ -78,7 +78,7 @@ useIntersectionObserver(
 
 <template>
   <section id="map" ref="root" class="atlas" :class="{ 'atlas--sewn': sewn || reduced }">
-    <StitchBand class="atlas__band" :width="width" :cell="cell" :dish="rushnyk" />
+    <StitchBand class="atlas__band" :width="width" :cell="cell" :dish="rushnyk" still />
     <div class="atlas__inner">
       <div class="atlas__side">
         <h2 class="atlas__title">{{ atlas.title }}</h2>
@@ -142,7 +142,7 @@ useIntersectionObserver(
           @mouseenter="focus = mark.dish.id"
           @mouseleave="focus = null"
         >
-          <img :src="`${base}img/dishes/${mark.dish.id}-600.webp`" alt="" loading="lazy" draggable="false">
+          <img :src="`${base}img/dishes/${mark.dish.id}-600.webp`" alt="" loading="lazy" decoding="async" draggable="false">
           <span>{{ mark.dish.name }}</span>
         </a>
       </div>
@@ -152,6 +152,7 @@ useIntersectionObserver(
 
 <style scoped lang="scss">
 .atlas {
+  @include fixed-palette;
   color: #2a1606;
   background: $linen;
 
@@ -162,9 +163,9 @@ useIntersectionObserver(
   &__inner {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 32px;
+    column-gap: u(32);
     align-items: center;
-    padding: 110px 96px 40px;
+    padding: u(110) u(96) u(40);
   }
 
   &__side {
@@ -174,39 +175,39 @@ useIntersectionObserver(
   &__title {
     font-family: $font-display;
     font-weight: 700;
-    font-size: clamp(40px, 4.4vw, 72px);
+    font-size: clamp(u(40), 4.4vw, u(72));
     line-height: 1.02;
   }
 
   &__text {
-    margin-top: 24px;
-    font-size: 19px;
+    margin-top: u(24);
+    font-size: u(19);
     line-height: 1.55;
   }
 
   &__legend {
-    margin-top: 34px;
+    margin-top: u(34);
     list-style: none;
     border-top: 1px solid rgba(42, 22, 6, 0.25);
   }
 
   &__item {
     display: grid;
-    grid-template-columns: 26px 1fr auto;
+    grid-template-columns: u(26) 1fr auto;
     align-items: center;
-    padding: 11px 0;
+    padding: u(11) 0;
     border-bottom: 1px solid rgba(42, 22, 6, 0.25);
     transition: padding 0.3s, background-color 0.3s;
 
     &:hover,
     &--on {
-      padding-left: 10px;
+      padding-left: u(10);
       background: rgba(42, 22, 6, 0.06);
     }
   }
 
   &__swatch {
-    width: 14px;
+    width: u(14);
     stroke-width: 2;
     stroke-linecap: round;
   }
@@ -214,11 +215,11 @@ useIntersectionObserver(
   &__name {
     font-family: $font-display;
     font-weight: 700;
-    font-size: 16px;
+    font-size: u(16);
   }
 
   &__place {
-    font-size: 15px;
+    font-size: u(15);
     opacity: 0.75;
   }
 
@@ -254,7 +255,7 @@ useIntersectionObserver(
 
   &--sewn &__stitch {
     opacity: 1;
-    animation: sew 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) both;
+    animation: sew 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
   }
 
   &--sewn &__stitch--base {
@@ -279,14 +280,14 @@ useIntersectionObserver(
     img {
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 10px 10px rgba(42, 22, 6, 0.35));
+      filter: drop-shadow(0 u(10) u(10) rgba(42, 22, 6, 0.35));
     }
 
     span {
-      margin-top: 4px;
-      padding: 2px 8px;
+      margin-top: u(4);
+      padding: 2px u(8);
       font-family: $font-display;
-      font-size: 11px;
+      font-size: u(11);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       white-space: nowrap;
@@ -315,21 +316,21 @@ useIntersectionObserver(
     &__inner {
       display: flex;
       flex-direction: column;
-      padding: 72px 22px 24px;
+      padding: u(72) u(22) u(24);
     }
 
     &__title {
-      font-size: 36px;
+      font-size: u(36);
     }
 
     &__text {
-      font-size: 17px;
+      font-size: u(17);
     }
 
     &__map {
       order: 2;
       width: 100%;
-      margin-top: 36px;
+      margin-top: u(36);
     }
 
     &__side {
@@ -339,7 +340,7 @@ useIntersectionObserver(
     &__legend {
       order: 3;
       width: 100%;
-      margin-top: 28px;
+      margin-top: u(28);
     }
 
     &__mark {

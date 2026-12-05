@@ -19,7 +19,7 @@ const head = ref(null)
 const title = ref(null)
 const { width: room } = useElementSize(head)
 const em = ref(0)
-const titleSize = computed(() => (em.value && room.value ? `${Math.min(190, (room.value / em.value) * 0.98).toFixed(1)}px` : null))
+const titleSize = computed(() => (em.value && room.value ? `min(calc(190 * var(--u)), ${((room.value / em.value) * 0.98).toFixed(1)}px)` : null))
 const pad = (n) => String(n).padStart(2, '0')
 const dishSet = computed(() =>
   [600, 1100].map((width) => `${base}img/dishes/${props.dish.id}-${width}.webp ${width}w`).join(', '),
@@ -44,8 +44,8 @@ onMounted(() => {
     const reveal = { trigger: root.value, start: 'top 72%' }
     gsap.from('.chapter__title', { yPercent: 35, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: reveal })
     gsap.from('.chapter__count', { y: 16, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: reveal })
-    gsap.from('.chapter__dish', {
-      y: 90,
+    gsap.from('.chapter__plate', {
+      yPercent: 10,
       scale: 0.9,
       opacity: 0,
       duration: 1.3,
@@ -90,20 +90,13 @@ onBeforeUnmount(() => context?.revert())
           :srcset="dishSet"
           sizes="(max-width: 767px) 100vw, 55vw"
           :alt="dish.name"
-          loading="lazy"
+          loading="lazy" decoding="async"
           draggable="false"
         >
       </div>
-      <img
-        v-for="(name, i) in story.pieces"
-        :key="name"
-        class="chapter__piece"
-        :class="`chapter__piece--${i}`"
-        :src="piece(name)"
-        alt=""
-        loading="lazy"
-        draggable="false"
-      >
+      <span v-for="(name, i) in story.pieces" :key="name" class="chapter__piece" :class="`chapter__piece--${i}`">
+        <img :src="piece(name)" alt="" loading="lazy" decoding="async" draggable="false">
+      </span>
     </div>
     <div class="chapter__body">
       <p class="chapter__lead">{{ story.lead }}</p>
@@ -122,12 +115,12 @@ onBeforeUnmount(() => context?.revert())
 
 <style scoped lang="scss">
 .chapter {
-  --pad: 96px;
+  --pad: #{u(96)};
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 32px;
-  padding: 150px var(--pad) 130px;
+  column-gap: u(32);
+  padding: u(150) var(--pad) u(130);
   overflow-x: clip;
 
   &::before {
@@ -163,24 +156,24 @@ onBeforeUnmount(() => context?.revert())
 
   &__count {
     font-family: $font-display;
-    font-size: 13px;
+    font-size: u(13);
     letter-spacing: 0.3em;
     text-transform: uppercase;
     opacity: 0.75;
   }
 
   &__title {
-    margin-top: 14px;
+    margin-top: u(14);
     font-family: $font-display;
     font-weight: 900;
-    font-size: min(190px, calc((100vw - 2 * var(--pad)) / (var(--chars) * 0.9)));
+    font-size: min(u(190), calc((100vw - 2 * var(--pad)) / (var(--chars) * 0.9)));
     line-height: 0.9;
     letter-spacing: -0.01em;
   }
 
   &__note {
-    margin-top: 10px;
-    font-size: 30px;
+    margin-top: u(10);
+    font-size: u(30);
     font-style: italic;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -190,20 +183,29 @@ onBeforeUnmount(() => context?.revert())
     grid-column: 6 / -1;
     grid-row: 1 / span 3;
     align-self: start;
-    margin-top: clamp(140px, 15vw, 230px);
+    margin-top: clamp(u(140), 15vw, u(230));
     pointer-events: none;
+  }
+
+  &__plate {
+    will-change: transform;
   }
 
   &__dish {
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 40px 40px rgba(8, 2, 2, 0.45));
+    filter: drop-shadow(0 u(40) u(40) rgba(8, 2, 2, 0.45));
   }
 
   &__piece {
     position: absolute;
-    height: auto;
-    filter: drop-shadow(0 18px 18px rgba(8, 2, 2, 0.4));
+    will-change: transform;
+
+    img {
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 u(18) u(18) rgba(8, 2, 2, 0.4));
+    }
 
     &--0 {
       left: 0;
@@ -230,38 +232,38 @@ onBeforeUnmount(() => context?.revert())
   &__body {
     grid-column: 1 / 6;
     grid-row: 2;
-    max-width: 520px;
-    margin-top: 48px;
+    max-width: u(520);
+    margin-top: u(48);
   }
 
   &__lead {
-    font-size: 28px;
+    font-size: u(28);
     line-height: 1.3;
   }
 
   &__text {
-    margin-top: 18px;
-    font-size: 19px;
+    margin-top: u(18);
+    font-size: u(19);
     line-height: 1.6;
     opacity: 0.88;
   }
 
   &__serve {
-    margin-top: 34px;
-    padding-top: 20px;
+    margin-top: u(34);
+    padding-top: u(20);
     border-top: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
 
     dt {
       font-family: $font-display;
-      font-size: 12px;
+      font-size: u(12);
       letter-spacing: 0.3em;
       text-transform: uppercase;
       opacity: 0.7;
     }
 
     dd {
-      margin-top: 10px;
-      font-size: 19px;
+      margin-top: u(10);
+      font-size: u(19);
       line-height: 1.55;
     }
   }
@@ -272,19 +274,19 @@ onBeforeUnmount(() => context?.revert())
     align-self: end;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    max-width: 420px;
-    margin-top: 56px;
+    gap: u(10);
+    max-width: u(420);
+    margin-top: u(56);
 
     strong {
       font-family: $font-display;
       font-weight: 700;
-      font-size: 52px;
+      font-size: u(52);
       line-height: 1;
     }
 
     span {
-      font-size: 16px;
+      font-size: u(16);
       line-height: 1.45;
       opacity: 0.8;
     }
@@ -321,10 +323,10 @@ onBeforeUnmount(() => context?.revert())
   }
 
   @include mobile {
-    --pad: 22px;
+    --pad: #{u(22)};
     display: flex;
     flex-direction: column;
-    padding: 96px var(--pad) 80px;
+    padding: u(96) var(--pad) u(80);
 
     &::before,
     &--flip::before {
@@ -341,11 +343,11 @@ onBeforeUnmount(() => context?.revert())
     }
 
     &__count {
-      font-size: 11px;
+      font-size: u(11);
     }
 
     &__note {
-      font-size: 20px;
+      font-size: u(20);
     }
 
     &__media {
@@ -367,26 +369,26 @@ onBeforeUnmount(() => context?.revert())
 
     &__body {
       order: 3;
-      margin-top: 28px;
+      margin-top: u(28);
     }
 
     &__mark {
       order: 4;
       align-self: stretch;
-      margin-top: 36px;
+      margin-top: u(36);
 
       strong {
-        font-size: 40px;
+        font-size: u(40);
       }
     }
 
     &__lead {
-      font-size: 22px;
+      font-size: u(22);
     }
 
     &__text,
     &__serve dd {
-      font-size: 17px;
+      font-size: u(17);
     }
   }
 }

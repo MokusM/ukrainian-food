@@ -19,7 +19,7 @@ import { frontPlate } from '@/composables/usePlates'
 const root = ref(null)
 const visible = ref(true)
 const { width, mobile, layout, scale, frame } = useLayout(root)
-const { dishes, dish, active, neighbours, reduced, next, prev, select } = useMenu()
+const { dishes, dish, active, neighbours, reduced, still, next, prev, select } = useMenu()
 const layers = useIngredients(dish, neighbours, layout)
 const shift = useParallax(reduced)
 const { playing, progress, toggle } = useAutoplay(visible)
@@ -36,6 +36,7 @@ useIntersectionObserver(
   root,
   ([entry]) => {
     visible.value = entry.intersectionRatio >= 0.6
+    still.value = !entry.isIntersecting
   },
   { threshold: [0, 0.6, 1] },
 )
@@ -54,9 +55,9 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         :items="layers.far.value"
         :shift="shift.far.value"
         :origin="origin"
-        :reduced="reduced"
+        :reduced="reduced || still"
       />
-      <DishInfo part="back" :dish="dish" :index="active" :count="dishes.length" :mobile="mobile" :reduced="reduced" />
+      <DishInfo part="back" :dish="dish" :index="active" :count="dishes.length" :mobile="mobile" :reduced="reduced || still" />
       <TableScene :layout="layout" :scale="scale" :table="table" />
       <FloatingIngredients
         :id="dish.id"
@@ -64,7 +65,7 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         :items="layers.mid.value"
         :shift="shift.mid.value"
         :origin="origin"
-        :reduced="reduced"
+        :reduced="reduced || still"
       />
       <FloatingIngredients
         :id="dish.id"
@@ -72,7 +73,7 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         :items="layers.near.value"
         :shift="shift.near.value"
         :origin="origin"
-        :reduced="reduced"
+        :reduced="reduced || still"
       />
       <FloatingIngredients
         :id="dish.id"
@@ -80,7 +81,7 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         :items="layers.close.value"
         :shift="shift.close.value"
         :origin="origin"
-        :reduced="reduced"
+        :reduced="reduced || still"
       />
       <ParticleField
         :id="dish.id"
@@ -100,7 +101,7 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         :index="active"
         :count="dishes.length"
         :mobile="mobile"
-        :reduced="reduced"
+        :reduced="reduced || still"
       />
       <DishControls
         :dishes="dishes"
@@ -124,6 +125,8 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 100svh;
   background:
     radial-gradient(70% 75% at 64% 46%, transparent 55%, rgba(8, 2, 2, 0.38) 100%),
     radial-gradient(

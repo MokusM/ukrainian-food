@@ -57,7 +57,7 @@ onBeforeUnmount(() => context?.revert())
               :href="`#story-${id}`"
               :aria-label="byId[id].name"
             >
-              <img :src="image(id)" alt="" loading="lazy" draggable="false">
+              <img :src="image(id)" alt="" loading="lazy" decoding="async" draggable="false">
             </a>
           </div>
           <p class="feast__step-text">{{ step.text }}</p>
@@ -66,7 +66,7 @@ onBeforeUnmount(() => context?.revert())
     </div>
     <div class="feast__eve" :style="{ '--eve': eve.colors.dish, '--eve-deep': eve.colors.deep }">
       <a class="feast__eve-dish" :href="`#story-${eve.id}`" :aria-label="eve.name">
-        <img :src="`${base}img/dishes/${eve.id}-1100.webp`" alt="" loading="lazy" draggable="false">
+        <img :src="`${base}img/dishes/${eve.id}-1100.webp`" alt="" loading="lazy" decoding="async" draggable="false">
       </a>
       <div class="feast__eve-body">
         <h3 class="feast__eve-title">{{ feast.eve.title }}</h3>
@@ -79,17 +79,18 @@ onBeforeUnmount(() => context?.revert())
 <style scoped lang="scss">
 .feast {
   position: relative;
+  @include fixed-palette;
   color: #2a1606;
   background: $linen;
 
   &__inner {
-    padding: 120px 96px 110px;
+    padding: u(120) u(96) u(110);
   }
 
   &__head {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 32px;
+    column-gap: u(32);
     align-items: end;
   }
 
@@ -97,43 +98,43 @@ onBeforeUnmount(() => context?.revert())
     grid-column: 1 / 8;
     font-family: $font-display;
     font-weight: 700;
-    font-size: clamp(40px, 5.2vw, 84px);
+    font-size: clamp(u(40), 5.2vw, u(84));
     line-height: 1.02;
   }
 
   &__text {
     grid-column: 8 / -1;
-    font-size: 21px;
+    font-size: u(21);
     line-height: 1.5;
   }
 
   &__steps {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
-    margin-top: 80px;
+    gap: u(32);
+    margin-top: u(80);
     list-style: none;
   }
 
   &__step {
     display: flex;
     flex-direction: column;
-    padding-top: 22px;
+    padding-top: u(22);
     border-top: 2px solid #2a1606;
   }
 
   &__numeral {
     font-family: $font-display;
     font-weight: 900;
-    font-size: 56px;
+    font-size: u(56);
     line-height: 1;
     color: #a3162f;
   }
 
   &__name {
-    margin-top: 14px;
+    margin-top: u(14);
     font-family: $font-display;
-    font-size: 15px;
+    font-size: u(15);
     letter-spacing: 0.25em;
     text-transform: uppercase;
   }
@@ -143,8 +144,8 @@ onBeforeUnmount(() => context?.revert())
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 230px;
-    margin: 20px 0 12px;
+    height: u(230);
+    margin: u(20) 0 u(12);
 
     &--pair .feast__plate {
       width: 66%;
@@ -167,16 +168,16 @@ onBeforeUnmount(() => context?.revert())
     img {
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 22px 22px rgba(42, 22, 6, 0.35));
+      filter: drop-shadow(0 u(22) u(22) rgba(42, 22, 6, 0.35));
     }
 
     &:hover {
-      transform: translateY(-6px);
+      transform: translateY(u(-6));
     }
   }
 
   &__step-text {
-    font-size: 18px;
+    font-size: u(18);
     line-height: 1.55;
   }
 
@@ -184,9 +185,9 @@ onBeforeUnmount(() => context?.revert())
     position: relative;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    column-gap: 32px;
+    column-gap: u(32);
     align-items: center;
-    padding: 90px 96px;
+    padding: u(90) u(96);
     color: #f6e7d2;
     background: radial-gradient(60% 120% at 25% 50%, var(--eve) 0%, var(--eve-deep) 100%);
     overflow: hidden;
@@ -198,7 +199,7 @@ onBeforeUnmount(() => context?.revert())
     img {
       width: 100%;
       height: auto;
-      filter: drop-shadow(0 30px 36px rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 u(30) u(36) rgba(0, 0, 0, 0.5));
     }
   }
 
@@ -209,20 +210,20 @@ onBeforeUnmount(() => context?.revert())
   &__eve-title {
     font-family: $font-display;
     font-weight: 700;
-    font-size: clamp(32px, 3.6vw, 56px);
+    font-size: clamp(u(32), 3.6vw, u(56));
     line-height: 1.05;
   }
 
   &__eve-text {
-    margin-top: 20px;
-    max-width: 520px;
-    font-size: 22px;
+    margin-top: u(20);
+    max-width: u(520);
+    font-size: u(22);
     line-height: 1.5;
   }
 
   @include mobile {
     &__inner {
-      padding: 72px 22px 64px;
+      padding: u(72) u(22) u(64);
     }
 
     &__head {
@@ -230,37 +231,37 @@ onBeforeUnmount(() => context?.revert())
     }
 
     &__text {
-      margin-top: 18px;
-      font-size: 18px;
+      margin-top: u(18);
+      font-size: u(18);
     }
 
     &__title {
-      font-size: 36px;
+      font-size: u(36);
     }
 
     &__steps {
       grid-template-columns: 1fr;
-      gap: 44px;
-      margin-top: 48px;
+      gap: u(44);
+      margin-top: u(48);
     }
 
     &__plates {
-      height: 200px;
+      height: u(200);
     }
 
     &__eve {
       display: block;
-      padding: 56px 22px 64px;
+      padding: u(56) u(22) u(64);
     }
 
     &__eve-dish {
       display: block;
       width: 90%;
-      margin: 0 auto 28px;
+      margin: 0 auto u(28);
     }
 
     &__eve-text {
-      font-size: 18px;
+      font-size: u(18);
     }
   }
 }

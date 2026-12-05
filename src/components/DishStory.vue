@@ -64,51 +64,51 @@ onBeforeUnmount(() => triggers.forEach((trigger) => trigger.kill()))
 .intro {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: 32px;
-  padding: 150px 96px 40px;
+  column-gap: u(32);
+  padding: u(150) u(96) u(40);
 
   &__title {
     grid-column: 1 / 7;
     font-family: $font-display;
     font-weight: 700;
-    font-size: clamp(40px, 5.2vw, 84px);
+    font-size: clamp(u(40), 5.2vw, u(84));
     line-height: 1.02;
   }
 
   &__side {
     grid-column: 8 / -1;
-    padding-top: 10px;
+    padding-top: u(10);
   }
 
   &__text {
-    font-size: 22px;
+    font-size: u(22);
     line-height: 1.5;
     opacity: 0.9;
   }
 
   &__list {
-    margin-top: 40px;
+    margin-top: u(40);
     list-style: none;
     border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
   }
 
   &__link {
     display: grid;
-    grid-template-columns: 48px 1fr auto;
+    grid-template-columns: u(48) 1fr auto;
     align-items: baseline;
-    padding: 14px 0;
+    padding: u(14) 0;
     border-bottom: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
     transition: padding 0.3s, background-color 0.3s;
 
     &:hover {
-      padding-left: 12px;
+      padding-left: u(12);
       background: color-mix(in srgb, var(--text) 8%, transparent);
     }
   }
 
   &__index {
     font-family: $font-display;
-    font-size: 12px;
+    font-size: u(12);
     letter-spacing: 0.2em;
     opacity: 0.6;
   }
@@ -116,40 +116,40 @@ onBeforeUnmount(() => triggers.forEach((trigger) => trigger.kill()))
   &__name {
     font-family: $font-display;
     font-weight: 700;
-    font-size: 20px;
+    font-size: u(20);
   }
 
   &__place {
-    font-size: 16px;
+    font-size: u(16);
     opacity: 0.7;
   }
 
   @include mobile {
     display: block;
-    padding: 80px 22px 20px;
+    padding: u(80) u(22) u(20);
 
     &__title {
-      font-size: 38px;
+      font-size: u(38);
     }
 
     &__side {
-      margin-top: 24px;
+      margin-top: u(24);
     }
 
     &__text {
-      font-size: 18px;
+      font-size: u(18);
     }
 
     &__link {
-      grid-template-columns: 40px 1fr auto;
+      grid-template-columns: u(40) 1fr auto;
     }
 
     &__name {
-      font-size: 17px;
+      font-size: u(17);
     }
 
     &__place {
-      font-size: 14px;
+      font-size: u(14);
     }
   }
 }

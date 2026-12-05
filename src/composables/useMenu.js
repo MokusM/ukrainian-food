@@ -9,6 +9,7 @@ const rotation = ref(0)
 const active = ref(0)
 const elapsed = ref(0)
 const holding = ref(false)
+const still = ref(false)
 const motion = usePreferredReducedMotion()
 let target = 0
 
@@ -21,7 +22,7 @@ function turnTo(value, duration = 1.2, ease = 'power3.inOut') {
   active.value = wrap(Math.round(value / step))
   gsap.to(rotation, {
     value,
-    duration: motion.value === 'reduce' ? 0 : duration,
+    duration: motion.value === 'reduce' || still.value ? 0 : duration,
     ease,
     overwrite: true,
   })
@@ -71,6 +72,7 @@ export function useMenu() {
     active,
     elapsed,
     holding,
+    still,
     dish,
     neighbours,
     reduced,
