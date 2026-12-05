@@ -1,0 +1,164 @@
+<script setup>
+import gsap from 'gsap'
+
+const props = defineProps({
+  id: { type: String, required: true },
+  depth: { type: String, required: true },
+  items: { type: Array, required: true },
+  shift: { type: Object, required: true },
+  origin: { type: Object, required: true },
+  reduced: { type: Boolean, default: false },
+})
+
+function pieces(el) {
+  return [...el.querySelectorAll('.piece__fly')]
+}
+
+function outward(fly, distance) {
+  const dx = fly.parentElement.offsetLeft - props.origin.x
+  const dy = fly.parentElement.offsetTop - props.origin.y
+  const length = Math.hypot(dx, dy) || 1
+  return { x: (dx / length) * distance, y: (dy / length) * distance }
+}
+
+function enter(el, done) {
+  const list = pieces(el)
+  if (props.reduced || !list.length) {
+    gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.4, onComplete: done })
+    return
+  }
+  const reach = Math.max(el.offsetWidth, el.offsetHeight) * 0.7
+  const starts = list.map((fly) => outward(fly, reach))
+  gsap.fromTo(
+    list,
+    {
+      x: (i) => starts[i].x,
+      y: (i) => starts[i].y,
+      scale: 1.7,
+      opacity: 0,
+    },
+    {
+      x: 0,
+      y: 0,
+      scale: 1,
+      opacity: 1,
+      duration: 1.5,
+      ease: 'power3.out',
+      delay: 0.35,
+      stagger: 0.05,
+      onComplete: done,
+    },
+  )
+}
+
+function leave(el, done) {
+  const list = pieces(el)
+  if (props.reduced || !list.length) {
+    gsap.to(el, { opacity: 0, duration: 0.3, onComplete: done })
+    return
+  }
+  gsap.to(list, {
+    x: (i, fly) => outward(fly, 160).x,
+    y: (i, fly) => outward(fly, 160).y - 40,
+    scale: 0.7,
+    opacity: 0,
+    duration: 0.5,
+    ease: 'power2.in',
+    stagger: 0.025,
+    onComplete: done,
+  })
+}
+
+function pieceStyle(item) {
+  return {
+    left: `${item.x}px`,
+    top: `${item.y}px`,
+    width: `${item.w}px`,
+  }
+}
+
+function floatStyle(item) {
+  return {
+    rotate: `${item.r}deg`,
+    animationDuration: `${item.duration}s`,
+    animationDelay: `${item.delay}s`,
+  }
+}
+</script>
+
+<template>
+  <div
+    class="layer"
+    :class="`layer--${depth}`"
+    :style="{ transform: `translate(${shift.x}px, ${shift.y}px)` }"
+    aria-hidden="true"
+  >
+    <Transition :css="false" @enter="enter" @leave="leave">
+      <div :key="id" class="layer__group">
+        <div v-for="item in items" :key="item.name" class="piece" :style="pieceStyle(item)">
+          <div class="piece__fly">
+            <img class="piece__image" :src="item.src" alt="" draggable="false" :style="floatStyle(item)">
+          </div>
+        </div>
+      </div>
+    </Transition>
+  </div>
+</template>
+
+<style scoped lang="scss">
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  &__group {
+    position: absolute;
+    inset: 0;
+  }
+
+  &--far {
+    filter: blur(2.5px) brightness(0.82);
+    opacity: 0.85;
+  }
+
+  &--close .piece__image {
+    filter: blur(7px);
+  }
+
+  &--near .piece__image {
+    filter: drop-shadow(0 22px 22px rgba(10, 0, 4, 0.45));
+  }
+
+  &--mid .piece__image {
+    filter: drop-shadow(0 12px 14px rgba(10, 0, 4, 0.35));
+  }
+}
+
+.piece {
+  position: absolute;
+  translate: -50% -50%;
+
+  &__image {
+    width: 100%;
+    height: auto;
+    animation: float 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  from {
+    transform: translateY(-9px) rotate(-3deg);
+  }
+
+  to {
+    transform: translateY(11px) rotate(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece__image {
+    animation: none;
+  }
+}
+</style>

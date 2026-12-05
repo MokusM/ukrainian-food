@@ -1,0 +1,11 @@
+$font-display: 'Unbounded', sans-serif;
+$font-text: 'Arsenal', sans-serif;
+$linen: #efe2cb;
+$ease: cubic-bezier(0.65, 0, 0.35, 1);
+$mobile: '(max-width: 767px), (max-aspect-ratio: 9/10)';
+
+@mixin mobile {
+  @media #{$mobile} {
+    @content;
+  }
+}
