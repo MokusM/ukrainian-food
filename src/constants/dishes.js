@@ -30,7 +30,7 @@ export const dishes = [
     place: 'Житомирщина',
     description: 'Терта картопля з цибулею, підсмажена до хрусткого краю. До них — сметана й шкварки.',
     ingredients: ['картопля', 'цибуля', 'сметана', 'шкварки'],
-    colors: { dish: '#d8962a', deep: '#6b3a0c', text: '#2a1606', thread: '#a3162f', ink: '#2a1606' },
+    colors: { dish: '#d8962a', deep: '#6b3a0c', ground: '#c98a24', text: '#2a1606', thread: '#a3162f', ink: '#2a1606' },
     plate: { size: 0.96, anchor: 0.7, ratio: 0.648, steam: 0.35 },
     pieces: ['potato-half', 'deruny', 'sour-cream-spoon', 'cracklings', 'onion-half', 'potato', 'spring-onion', 'deruny-crisp', 'onion'],
     close: ['potato', 'onion-half'],

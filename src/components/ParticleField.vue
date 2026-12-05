@@ -9,6 +9,7 @@ const props = defineProps({
   scale: { type: Number, required: true },
   origin: { type: Object, required: true },
   avoid: { type: Object, required: true },
+  paused: { type: Boolean, default: false },
   shift: { type: Object, required: true },
   reduced: { type: Boolean, default: false },
 })
@@ -136,7 +137,7 @@ function tick(now) {
 
 function start() {
   cancelAnimationFrame(request)
-  if (props.reduced || visibility.value === 'hidden') {
+  if (props.reduced || props.paused || visibility.value === 'hidden') {
     draw()
     return
   }
@@ -147,8 +148,8 @@ function start() {
 watch(
   () => props.id,
   () => {
-    if (props.reduced) {
-      particles = spawn(false)
+    if (props.reduced || props.paused) {
+      particles = spawn(!props.reduced)
       draw()
       return
     }
@@ -162,7 +163,7 @@ watch(
 )
 
 watch(() => [props.scale, props.layout], () => { resize(); draw() })
-watch(() => [props.reduced, visibility.value], start)
+watch(() => [props.reduced, props.paused, visibility.value], start)
 
 onMounted(() => {
   resize()

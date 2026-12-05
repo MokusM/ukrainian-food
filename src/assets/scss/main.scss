@@ -9,18 +9,21 @@
 :root {
   --dish: #a3162f;
   --dish-deep: #3a0612;
+  --ground: #3a0612;
   --text: #f6e7d2;
   --k: 1;
 }
 
-html,
-body {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
+html {
+  scroll-behavior: smooth;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
 }
 
 body {
+  overflow-x: clip;
   font-family: $font-text;
   color: var(--text);
   background: var(--dish-deep);

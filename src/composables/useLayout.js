@@ -1,11 +1,11 @@
 import { computed } from 'vue'
-import { useMediaQuery, useWindowSize } from '@vueuse/core'
+import { useElementSize, useMediaQuery } from '@vueuse/core'
 import { layouts } from '@/constants/scene'
 
 export const mobileQuery = '(max-width: 767px), (max-aspect-ratio: 9/10)'
 
-export function useLayout() {
-  const { width, height } = useWindowSize()
+export function useLayout(target) {
+  const { width, height } = useElementSize(target, { width: window.innerWidth, height: window.innerHeight })
   const mobile = useMediaQuery(mobileQuery)
   const layout = computed(() => layouts[mobile.value ? 'mobile' : 'desktop'])
   const scale = computed(() => Math.min(width.value / layout.value.width, height.value / layout.value.height))

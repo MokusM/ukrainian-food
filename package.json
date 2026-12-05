@@ -3,12 +3,13 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Zastillia: a promo concept for a Ukrainian restaurant with a rotating table of six dishes.",
+  "description": "Zastillia: a Ukrainian cuisine promo concept — a rotating table of six dishes and a story of the regions they come from.",
   "scripts": {
     "dev": "vite --port 5190",
     "build": "vite build",
     "preview": "vite preview --port 5190",
-    "images": "node scripts/build-images.mjs"
+    "images": "node scripts/build-images.mjs",
+    "map": "node scripts/build-map.mjs"
   },
   "engines": {
     "node": ">=22"

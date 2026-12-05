@@ -147,7 +147,7 @@ function choose(index) {
   position: absolute;
   inset: 0;
   cursor: grab;
-  touch-action: none;
+  touch-action: pan-y;
 
   &:active {
     cursor: grabbing;

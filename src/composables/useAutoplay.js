@@ -4,7 +4,7 @@ import { useMenu } from './useMenu'
 
 const delay = 6
 
-export function useAutoplay() {
+export function useAutoplay(active) {
   const { elapsed, holding, reduced, next } = useMenu()
   const playing = ref(!reduced.value)
 
@@ -13,7 +13,7 @@ export function useAutoplay() {
   })
 
   useRafFn(({ delta }) => {
-    if (!playing.value || holding.value) return
+    if (!playing.value || holding.value || !active.value) return
     elapsed.value += Math.min(delta, 100) / 1000
     if (elapsed.value >= delay) next()
   })

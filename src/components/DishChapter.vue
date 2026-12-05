@@ -1,0 +1,393 @@
+<script setup>
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { useElementSize } from '@vueuse/core'
+import { mobileQuery } from '@/composables/useLayout'
+import { gsap } from '@/utils/gsap'
+
+const props = defineProps({
+  dish: { type: Object, required: true },
+  story: { type: Object, required: true },
+  index: { type: Number, required: true },
+  count: { type: Number, required: true },
+  flip: { type: Boolean, default: false },
+  reduced: { type: Boolean, default: false },
+})
+
+const base = import.meta.env.BASE_URL
+const root = ref(null)
+const head = ref(null)
+const title = ref(null)
+const { width: room } = useElementSize(head)
+const em = ref(0)
+const titleSize = computed(() => (em.value && room.value ? `${Math.min(190, (room.value / em.value) * 0.98).toFixed(1)}px` : null))
+const pad = (n) => String(n).padStart(2, '0')
+const dishSet = computed(() =>
+  [600, 1100].map((width) => `${base}img/dishes/${props.dish.id}-${width}.webp ${width}w`).join(', '),
+)
+const piece = (name) => `${base}img/pieces/${name}.webp`
+let context = null
+
+async function measure() {
+  const { fontWeight, fontFamily } = getComputedStyle(title.value)
+  const font = `${fontWeight} 100px ${fontFamily}`
+  await document.fonts.load(font, props.dish.name)
+  const pen = document.createElement('canvas').getContext('2d')
+  pen.font = font
+  em.value = (pen.measureText(props.dish.name).width - props.dish.name.length) / 100
+}
+
+onMounted(() => {
+  measure()
+  if (props.reduced) return
+  const amp = window.matchMedia(mobileQuery).matches ? 0.4 : 1
+  context = gsap.context(() => {
+    const reveal = { trigger: root.value, start: 'top 72%' }
+    gsap.from('.chapter__title', { yPercent: 35, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: reveal })
+    gsap.from('.chapter__count', { y: 16, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: reveal })
+    gsap.from('.chapter__dish', {
+      y: 90,
+      scale: 0.9,
+      opacity: 0,
+      duration: 1.3,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: root.value, start: 'top 60%' },
+    })
+    gsap.from('.chapter__body > *, .chapter__mark', {
+      y: 32,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'power2.out',
+      stagger: 0.08,
+      scrollTrigger: { trigger: '.chapter__body', start: 'top 82%' },
+    })
+    const drift = { trigger: root.value, start: 'top bottom', end: 'bottom top', scrub: true }
+    gsap.fromTo('.chapter__piece', { y: (i) => (70 + i * 50) * amp }, { y: (i) => -(90 + i * 60) * amp, ease: 'none', scrollTrigger: drift })
+    gsap.fromTo('.chapter__plate', { y: 40 }, { y: -40, ease: 'none', scrollTrigger: drift })
+  }, root.value)
+})
+
+onBeforeUnmount(() => context?.revert())
+</script>
+
+<template>
+  <section
+    :id="`story-${dish.id}`"
+    ref="root"
+    class="chapter"
+    :class="{ 'chapter--flip': flip }"
+    :style="{ '--chars': dish.name.length }"
+  >
+    <header ref="head" class="chapter__head">
+      <p class="chapter__count">{{ pad(index + 1) }} / {{ pad(count) }} · {{ dish.place }}</p>
+      <h2 ref="title" class="chapter__title" :style="{ fontSize: titleSize }">{{ dish.name }}</h2>
+      <p v-if="dish.note" class="chapter__note">{{ dish.note }}</p>
+    </header>
+    <div class="chapter__media">
+      <div class="chapter__plate">
+        <img
+          class="chapter__dish"
+          :src="`${base}img/dishes/${dish.id}-1100.webp`"
+          :srcset="dishSet"
+          sizes="(max-width: 767px) 100vw, 55vw"
+          :alt="dish.name"
+          loading="lazy"
+          draggable="false"
+        >
+      </div>
+      <img
+        v-for="(name, i) in story.pieces"
+        :key="name"
+        class="chapter__piece"
+        :class="`chapter__piece--${i}`"
+        :src="piece(name)"
+        alt=""
+        loading="lazy"
+        draggable="false"
+      >
+    </div>
+    <div class="chapter__body">
+      <p class="chapter__lead">{{ story.lead }}</p>
+      <p v-for="text in story.text" :key="text" class="chapter__text">{{ text }}</p>
+      <dl class="chapter__serve">
+        <dt>Як подають</dt>
+        <dd>{{ story.serve }}</dd>
+      </dl>
+    </div>
+    <aside class="chapter__mark">
+      <strong>{{ story.mark.value }}</strong>
+      <span>{{ story.mark.caption }}</span>
+    </aside>
+  </section>
+</template>
+
+<style scoped lang="scss">
+.chapter {
+  --pad: 96px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 32px;
+  padding: 150px var(--pad) 130px;
+  overflow-x: clip;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      45% 55% at 72% 62%,
+      color-mix(in oklab, var(--dish) 80%, #ffe6c4) 0%,
+      var(--dish) 45%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  &--flip::before {
+    background: radial-gradient(
+      45% 55% at 30% 62%,
+      color-mix(in oklab, var(--dish) 80%, #ffe6c4) 0%,
+      var(--dish) 45%,
+      transparent 100%
+    );
+  }
+
+  > * {
+    position: relative;
+  }
+
+  &__head {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  &__count {
+    font-family: $font-display;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+
+  &__title {
+    margin-top: 14px;
+    font-family: $font-display;
+    font-weight: 900;
+    font-size: min(190px, calc((100vw - 2 * var(--pad)) / (var(--chars) * 0.9)));
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+  }
+
+  &__note {
+    margin-top: 10px;
+    font-size: 30px;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__media {
+    grid-column: 6 / -1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    margin-top: clamp(140px, 15vw, 230px);
+    pointer-events: none;
+  }
+
+  &__dish {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 40px 40px rgba(8, 2, 2, 0.45));
+  }
+
+  &__piece {
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(0 18px 18px rgba(8, 2, 2, 0.4));
+
+    &--0 {
+      left: 0;
+      top: 2%;
+      width: 21%;
+      rotate: -12deg;
+    }
+
+    &--1 {
+      right: -5%;
+      top: -12%;
+      width: 18%;
+      rotate: 16deg;
+    }
+
+    &--2 {
+      right: 4%;
+      bottom: -8%;
+      width: 19%;
+      rotate: -6deg;
+    }
+  }
+
+  &__body {
+    grid-column: 1 / 6;
+    grid-row: 2;
+    max-width: 520px;
+    margin-top: 48px;
+  }
+
+  &__lead {
+    font-size: 28px;
+    line-height: 1.3;
+  }
+
+  &__text {
+    margin-top: 18px;
+    font-size: 19px;
+    line-height: 1.6;
+    opacity: 0.88;
+  }
+
+  &__serve {
+    margin-top: 34px;
+    padding-top: 20px;
+    border-top: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+
+    dt {
+      font-family: $font-display;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    dd {
+      margin-top: 10px;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+  }
+
+  &__mark {
+    grid-column: 1 / 6;
+    grid-row: 3;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 420px;
+    margin-top: 56px;
+
+    strong {
+      font-family: $font-display;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    span {
+      font-size: 16px;
+      line-height: 1.45;
+      opacity: 0.8;
+    }
+  }
+
+  &--flip {
+    .chapter__head {
+      text-align: right;
+    }
+
+    .chapter__media {
+      grid-column: 1 / 8;
+    }
+
+    .chapter__body,
+    .chapter__mark {
+      grid-column: 8 / -1;
+    }
+
+    .chapter__piece--0 {
+      left: auto;
+      right: 0;
+    }
+
+    .chapter__piece--1 {
+      right: auto;
+      left: -5%;
+    }
+
+    .chapter__piece--2 {
+      right: auto;
+      left: 4%;
+    }
+  }
+
+  @include mobile {
+    --pad: 22px;
+    display: flex;
+    flex-direction: column;
+    padding: 96px var(--pad) 80px;
+
+    &::before,
+    &--flip::before {
+      background: radial-gradient(
+        90% 40% at 50% 34%,
+        color-mix(in oklab, var(--dish) 80%, #ffe6c4) 0%,
+        var(--dish) 45%,
+        transparent 100%
+      );
+    }
+
+    &--flip .chapter__head {
+      text-align: left;
+    }
+
+    &__count {
+      font-size: 11px;
+    }
+
+    &__note {
+      font-size: 20px;
+    }
+
+    &__media {
+      order: 2;
+      margin: -6vw -4vw 0;
+    }
+
+    &__piece--0 {
+      top: 10%;
+    }
+
+    &__piece--1 {
+      top: 4%;
+    }
+
+    &__piece--2 {
+      bottom: 2%;
+    }
+
+    &__body {
+      order: 3;
+      margin-top: 28px;
+    }
+
+    &__mark {
+      order: 4;
+      align-self: stretch;
+      margin-top: 36px;
+
+      strong {
+        font-size: 40px;
+      }
+    }
+
+    &__lead {
+      font-size: 22px;
+    }
+
+    &__text,
+    &__serve dd {
+      font-size: 17px;
+    }
+  }
+}
+</style>

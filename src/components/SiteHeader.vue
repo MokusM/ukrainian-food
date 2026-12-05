@@ -1,14 +1,25 @@
 <script setup>
+import { ref } from 'vue'
 import { brand, labels, nav } from '@/constants/site'
+
+const open = ref(false)
 </script>
 
 <template>
-  <header class="header">
+  <header class="header" :class="{ 'header--open': open }">
     <a class="header__logo" href="#">{{ brand }}</a>
-    <nav class="header__nav">
-      <a v-for="item in nav" :key="item.href" class="header__link" :href="item.href">{{ item.label }}</a>
+    <nav id="site-nav" class="header__nav">
+      <a
+        v-for="item in nav"
+        :key="item.href"
+        class="header__link"
+        :href="item.href"
+        @click="open = false"
+      >
+        {{ item.label }}
+      </a>
     </nav>
-    <button class="header__menu">
+    <button class="header__menu" aria-controls="site-nav" :aria-expanded="open" @click="open = !open">
       {{ labels.menu }}
       <i class="header__burger" />
     </button>
@@ -44,7 +55,6 @@ import { brand, labels, nav } from '@/constants/site'
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s;
 
-    &:last-child,
     &:hover {
       border-color: currentColor;
     }
@@ -63,6 +73,7 @@ import { brand, labels, nav } from '@/constants/site'
     height: 8px;
     border-top: 1.5px solid;
     border-bottom: 1.5px solid;
+    transition: transform 0.3s;
   }
 
   @include mobile {
@@ -76,11 +87,42 @@ import { brand, labels, nav } from '@/constants/site'
     }
 
     &__nav {
-      display: none;
+      position: absolute;
+      top: 36px;
+      right: 0;
+      flex-direction: column;
+      gap: 0;
+      min-width: 190px;
+      padding: 8px 18px;
+      font-size: 18px;
+      background: var(--ground);
+      border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    }
+
+    &__link {
+      padding: 12px 0;
+
+      & + & {
+        border-top: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
+      }
     }
 
     &__menu {
       display: flex;
+    }
+
+    &--open &__nav {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    &--open &__burger {
+      transform: scaleY(0.4);
     }
   }
 }

@@ -3,7 +3,7 @@ import { useMouse, useWindowSize } from '@vueuse/core'
 import { parallax } from '@/constants/scene'
 
 export function useParallax(reduced) {
-  const { x, y, sourceType } = useMouse({ touch: false })
+  const { x, y, sourceType } = useMouse({ touch: false, type: 'client' })
   const { width, height } = useWindowSize()
 
   const offset = (layer) =>

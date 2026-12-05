@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, useId } from 'vue'
 import { band, columns } from '@/utils/stitch'
 
 const props = defineProps({
@@ -9,6 +9,7 @@ const props = defineProps({
 })
 
 const rows = 17
+const pattern = useId()
 const height = computed(() => (rows + 2) * props.cell)
 const length = computed(() => Math.ceil(props.width / props.cell) + 1)
 const stitches = computed(() => columns(band(length.value), props.cell))
@@ -25,12 +26,12 @@ const delay = (x) => `${(0.35 + Math.abs(x - length.value / 2) * (1.1 / length.v
     aria-hidden="true"
   >
     <defs>
-      <pattern id="linen" width="3" height="3" patternUnits="userSpaceOnUse">
+      <pattern :id="pattern" width="3" height="3" patternUnits="userSpaceOnUse">
         <path d="M0 0.5H3M0.5 0V3" stroke="#000" stroke-opacity="0.05" stroke-width="0.6" />
       </pattern>
     </defs>
     <rect :width="width" :height="height" class="band__cloth" />
-    <rect :width="width" :height="height" fill="url(#linen)" />
+    <rect :width="width" :height="height" :fill="`url(#${pattern})`" />
     <g :key="dish.id" :transform="`translate(0 ${cell})`">
       <path
         v-for="item in stitches"
@@ -47,11 +48,7 @@ const delay = (x) => `${(0.35 + Math.abs(x - length.value / 2) * (1.1 / length.v
 
 <style scoped lang="scss">
 .band {
-  position: fixed;
-  left: 0;
-  bottom: 0;
   display: block;
-  z-index: 20;
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
 
   &__cloth {

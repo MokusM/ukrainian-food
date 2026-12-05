@@ -1,9 +1,9 @@
 export const brand = 'Застілля'
 
 export const nav = [
-  { label: 'Меню', href: '#menu' },
-  { label: 'Історія', href: '#story' },
-  { label: 'Забронювати стіл', href: '#booking' },
+  { label: 'Страви', href: '#dishes' },
+  { label: 'Мапа', href: '#map' },
+  { label: 'Застілля', href: '#feast' },
 ]
 
 export const labels = {

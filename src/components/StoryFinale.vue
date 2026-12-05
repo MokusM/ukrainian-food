@@ -1,0 +1,113 @@
+<script setup>
+import { brand } from '@/constants/site'
+import { finale } from '@/constants/story'
+import { useMenu } from '@/composables/useMenu'
+
+const { reduced } = useMenu()
+const year = new Date().getFullYear()
+
+function backToTable() {
+  window.scrollTo({ top: 0, behavior: reduced.value ? 'auto' : 'smooth' })
+}
+</script>
+
+<template>
+  <section class="finale">
+    <h2 class="finale__title">
+      <span v-for="line in finale.title" :key="line">{{ line }}</span>
+    </h2>
+    <button class="finale__back" @click="backToTable">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M6 10l6-6 6 6" /></svg>
+      {{ finale.back }}
+    </button>
+    <footer class="finale__foot">
+      <span class="finale__brand">{{ brand }}</span>
+      <span>{{ finale.note }}</span>
+      <a class="finale__credit" :href="finale.credit.href" target="_blank" rel="noopener">{{ finale.credit.text }}</a>
+      <span>© {{ year }}</span>
+    </footer>
+  </section>
+</template>
+
+<style scoped lang="scss">
+.finale {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 150px 96px 48px;
+  background:
+    radial-gradient(60% 70% at 70% 30%, var(--dish) 0%, transparent 100%),
+    var(--ground);
+
+  &__title {
+    display: flex;
+    flex-direction: column;
+    font-family: $font-display;
+    font-weight: 900;
+    font-size: clamp(48px, 9vw, 150px);
+    line-height: 0.95;
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 56px;
+    padding: 18px 26px;
+    font-size: 18px;
+    border: 1.5px solid color-mix(in srgb, var(--text) 55%, transparent);
+    transition: background-color 0.3s, border-color 0.3s;
+
+    svg {
+      width: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+
+    &:hover {
+      border-color: var(--text);
+      background: color-mix(in srgb, var(--text) 12%, transparent);
+    }
+  }
+
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px 32px;
+    width: 100%;
+    margin-top: 130px;
+    padding-top: 24px;
+    font-size: 15px;
+    border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
+    opacity: 0.8;
+  }
+
+  &__credit {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, var(--text) 40%, transparent);
+  }
+
+  &__brand {
+    font-family: $font-display;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  @include mobile {
+    padding: 96px 22px 32px;
+
+    &__title {
+      font-size: 13vw;
+    }
+
+    &__foot {
+      flex-direction: column;
+      margin-top: 90px;
+    }
+  }
+}
+</style>
