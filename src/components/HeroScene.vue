@@ -1,5 +1,6 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import gsap from 'gsap'
 import { onKeyStroke, useIntersectionObserver } from '@vueuse/core'
 import SiteHeader from '@/components/SiteHeader.vue'
 import TableScene from '@/components/TableScene.vue'
@@ -14,15 +15,19 @@ import { useMenu } from '@/composables/useMenu'
 import { useIngredients } from '@/composables/useIngredients'
 import { useParallax } from '@/composables/useParallax'
 import { useAutoplay } from '@/composables/useAutoplay'
+import { useEntrance } from '@/composables/useEntrance'
 import { frontPlate } from '@/composables/usePlates'
 
 const root = ref(null)
 const visible = ref(true)
 const { width, mobile, layout, scale, frame } = useLayout(root)
-const { dishes, dish, active, neighbours, reduced, still, next, prev, select } = useMenu()
+const { dishes, dish, active, neighbours, reduced, still, next, prev, select, intro } = useMenu()
+const { loaded, revealed, wait, decodeImage, decodeSource } = useEntrance()
+const staged = ref(false)
+const entered = ref(false)
 const layers = useIngredients(dish, neighbours, layout)
 const shift = useParallax(reduced)
-const { playing, progress, toggle } = useAutoplay(visible)
+const { playing, progress, toggle } = useAutoplay(computed(() => visible.value && staged.value))
 
 const table = new URLSearchParams(location.search).get('table') === 'rushnyk' ? 'rushnyk' : 'cloth'
 const cell = computed(() => (mobile.value ? 2.4 : 3.4) * Math.max(scale.value, 0.8))
@@ -31,6 +36,7 @@ const origin = computed(() => {
   return { x, y: y + size * 0.22 }
 })
 const plate = computed(() => frontPlate(layout.value.table, dish.value))
+const staging = computed(() => loaded.value && !entered.value && !reduced.value)
 
 useIntersectionObserver(
   root,
@@ -41,12 +47,99 @@ useIntersectionObserver(
   { threshold: [0, 0.6, 1] },
 )
 
-onKeyStroke('ArrowRight', () => visible.value && next())
-onKeyStroke('ArrowLeft', () => visible.value && prev())
+let entrance = null
+
+function collect() {
+  const images = [...root.value.querySelectorAll('img')]
+  const pieces = new Set(Object.values(layers).flatMap((layer) => layer.value.map((item) => item.src)))
+  wait([
+    ...images.map(decodeImage),
+    ...[...pieces].map(decodeSource),
+    document.fonts.load('900 1em Unbounded', dish.value.name),
+    document.fonts.load('1em Arsenal', dish.value.description),
+  ])
+}
+
+function away(fly, reach) {
+  const dx = fly.parentElement.offsetLeft - origin.value.x
+  const dy = fly.parentElement.offsetTop - origin.value.y
+  const length = Math.hypot(dx, dy) || 1
+  return { x: (dx / length) * reach, y: (dy / length) * reach }
+}
+
+function enter() {
+  intro()
+  if (reduced.value || still.value) {
+    staged.value = true
+    entered.value = true
+    return
+  }
+  const { table, backdrop, width: wide, height: tall } = layout.value
+  const reach = Math.max(wide, tall) * 0.7
+  entrance = gsap.context(() => {
+    const timeline = gsap.timeline({
+      defaults: { clearProps: 'transform,opacity' },
+      onComplete: () => { entered.value = true },
+    })
+    timeline.from('.backdrop__glow', { scale: 0.5, opacity: 0, duration: 1.8, ease: 'power2.out' }, 0)
+    timeline.from('.backdrop__rings', {
+      scale: 1.3,
+      opacity: 0,
+      duration: 2.2,
+      ease: 'power3.out',
+      transformOrigin: `${backdrop.x}px ${backdrop.y}px`,
+    }, 0.05)
+    timeline.from('.scene', {
+      y: 160,
+      scale: 0.82,
+      opacity: 0,
+      duration: 1.8,
+      ease: 'power3.out',
+      transformOrigin: `${table.x}px ${table.y}px`,
+    }, 0.1)
+    timeline.from('.hero__band', { yPercent: 100, duration: 1.1, ease: 'power3.out' }, 0.25)
+    timeline.from('.plate__drop', { y: -90, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.08 }, 0.55)
+    timeline.from('.scene__contacts', { opacity: 0, duration: 0.9, ease: 'power1.out' }, 0.7)
+    timeline.call(() => { staged.value = true }, null, 0.75)
+    timeline.from('.info--back .info__char', { yPercent: 110, duration: 0.8, ease: 'power3.out', stagger: 0.045 }, 0.95)
+    timeline.from('.info--front .info__fade', { y: 22, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.07 }, 1.1)
+    root.value.querySelectorAll('.layer').forEach((layer) => {
+      const flies = [...layer.querySelectorAll('.piece__fly')]
+      if (!flies.length) return
+      const starts = flies.map((fly) => away(fly, reach))
+      timeline.fromTo(
+        flies,
+        { x: (i) => starts[i].x, y: (i) => starts[i].y, scale: 1.7, opacity: 0 },
+        { x: 0, y: 0, scale: 1, opacity: 1, duration: 1.5, ease: 'power3.out', stagger: 0.05 },
+        1,
+      )
+    })
+    timeline.from('.header__logo, .header__link, .header__menu', {
+      y: -22,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      stagger: 0.07,
+    }, 1.1)
+    timeline.from('.controls > *', { y: 26, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 1.25)
+  }, root.value)
+}
+
+watch(revealed, (value) => value && enter())
+
+onMounted(() => {
+  collect()
+  if (revealed.value) staged.value = true
+})
+
+onBeforeUnmount(() => entrance?.revert())
+
+onKeyStroke('ArrowRight', () => visible.value && staged.value && next())
+onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
 </script>
 
 <template>
-  <section ref="root" class="hero">
+  <section ref="root" class="hero" :class="{ 'hero--hidden': !loaded, 'hero--staging': staging }">
     <div class="hero__frame" :style="frame">
       <SceneBackdrop :layout="layout" />
       <FloatingIngredients
@@ -57,7 +150,14 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         :origin="origin"
         :reduced="reduced || still"
       />
-      <DishInfo part="back" :dish="dish" :index="active" :count="dishes.length" :mobile="mobile" :reduced="reduced || still" />
+      <DishInfo
+        part="back"
+        :dish="dish"
+        :index="active"
+        :count="dishes.length"
+        :mobile="mobile"
+        :reduced="reduced || still"
+      />
       <TableScene :layout="layout" :scale="scale" :table="table" />
       <FloatingIngredients
         :id="dish.id"
@@ -92,7 +192,7 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         :avoid="plate"
         :shift="shift.near.value"
         :reduced="reduced"
-        :paused="!visible"
+        :paused="!visible || !staged"
       />
       <DishInfo
         part="front"
@@ -115,7 +215,7 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
       />
       <SiteHeader />
     </div>
-    <StitchBand class="hero__band" :width="width" :cell="cell" :dish="dish" />
+    <StitchBand class="hero__band" :width="width" :cell="cell" :dish="dish" :waiting="!revealed" />
   </section>
 </template>
 
@@ -145,6 +245,23 @@ onKeyStroke('ArrowLeft', () => visible.value && prev())
         color-mix(in oklab, var(--dish) 55%, var(--dish-deep)) 50%,
         var(--dish-deep) 100%
       );
+  }
+
+  &--hidden {
+    visibility: hidden;
+  }
+
+  &--staging {
+    :deep(.backdrop__glow),
+    :deep(.backdrop__rings),
+    :deep(.scene),
+    :deep(.plate__drop),
+    :deep(.piece__fly),
+    :deep(.info__char),
+    :deep(.info__fade),
+    .hero__band {
+      will-change: transform, opacity;
+    }
   }
 
   &__frame {

@@ -6,10 +6,11 @@ import DishStory from '@/components/DishStory.vue'
 import StitchMap from '@/components/StitchMap.vue'
 import FeastOrder from '@/components/FeastOrder.vue'
 import StoryFinale from '@/components/StoryFinale.vue'
+import SitePreloader from '@/components/SitePreloader.vue'
 import { useMenu } from '@/composables/useMenu'
 
-const { dishes, dish, reduced, intro } = useMenu()
-intro(Math.max(0, dishes.findIndex((item) => `#${item.id}` === location.hash)))
+const { dishes, dish, reduced, prepare } = useMenu()
+prepare(Math.max(0, dishes.findIndex((item) => `#${item.id}` === location.hash)))
 
 watch(
   dish,
@@ -35,4 +36,5 @@ watch(
     <FeastOrder />
     <StoryFinale />
   </main>
+  <SitePreloader />
 </template>

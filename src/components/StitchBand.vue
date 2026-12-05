@@ -7,6 +7,7 @@ const props = defineProps({
   cell: { type: Number, required: true },
   dish: { type: Object, required: true },
   still: { type: Boolean, default: false },
+  waiting: { type: Boolean, default: false },
 })
 
 const rows = 17
@@ -21,6 +22,7 @@ const delay = (x) => `${(0.35 + Math.abs(x - length.value / 2) * (1.1 / length.v
 <template>
   <svg
     class="band"
+    :class="{ 'band--waiting': waiting }"
     :width="width"
     :height="height"
     :viewBox="`0 0 ${width} ${height}`"
@@ -68,6 +70,10 @@ const delay = (x) => `${(0.35 + Math.abs(x - length.value / 2) * (1.1 / length.v
     &--still {
       animation: none;
     }
+  }
+
+  &--waiting &__stitch {
+    animation-play-state: paused;
   }
 }
 

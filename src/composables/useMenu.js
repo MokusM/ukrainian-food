@@ -56,9 +56,14 @@ function release(throwBy = 0) {
   turnTo(Math.round((rotation.value + shift) / step) * step, 0.9, 'power3.out')
 }
 
-function intro(start = 0) {
+function prepare(start = 0) {
+  target = start * step
+  active.value = start
   rotation.value = (start - 1.5) * step
-  turnTo(start * step, 2, 'power3.out')
+}
+
+function intro() {
+  turnTo(target, 2.4, 'power3.out')
 }
 
 export function useMenu() {
@@ -81,6 +86,7 @@ export function useMenu() {
     select,
     drag,
     release,
+    prepare,
     intro,
   }
 }

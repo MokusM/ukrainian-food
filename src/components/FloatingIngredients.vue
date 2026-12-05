@@ -65,6 +65,7 @@ function leave(el, done) {
     duration: 0.5,
     ease: 'power2.in',
     stagger: 0.025,
+    overwrite: 'auto',
     onComplete: done,
   })
 }

@@ -115,7 +115,9 @@ function choose(index) {
       >
     </div>
     <div class="scene__light" :style="lightStyle" />
-    <span v-for="plate in plates" :key="`contact-${plate.dish.id}`" class="scene__contact" :style="contactStyle(plate)" />
+    <div class="scene__contacts">
+      <span v-for="plate in plates" :key="`contact-${plate.dish.id}`" class="scene__contact" :style="contactStyle(plate)" />
+    </div>
     <button
       v-for="(plate, i) in plates"
       :key="plate.dish.id"
@@ -126,15 +128,17 @@ function choose(index) {
       :aria-current="i === active"
       @click="choose(i)"
     >
-      <img
-        class="plate__image"
-        :src="`${base}img/dishes/${plate.dish.id}-1100.webp`"
-        :srcset="plateSrcset(plate.dish.id)"
-        sizes="(max-width: 767px) 75vw, 38vw"
-        alt=""
-        draggable="false"
-        :style="{ filter: imageFilter(plate) }"
-      >
+      <span class="plate__drop">
+        <img
+          class="plate__image"
+          :src="`${base}img/dishes/${plate.dish.id}-1100.webp`"
+          :srcset="plateSrcset(plate.dish.id)"
+          sizes="(max-width: 767px) 75vw, 38vw"
+          alt=""
+          draggable="false"
+          :style="{ filter: imageFilter(plate) }"
+        >
+      </span>
     </button>
     <div v-for="plate in steaming" :key="`steam-${plate.dish.id}`" class="steam" :style="steamStyle(plate)">
       <span v-for="n in 3" :key="n" class="steam__wisp" />
@@ -166,6 +170,12 @@ function choose(index) {
     background:
       radial-gradient(circle at 38% 30%, rgba(255, 244, 225, 0.16), transparent 45%),
       radial-gradient(circle at 50% 45%, transparent 52%, rgba(20, 8, 4, 0.38) 100%);
+    pointer-events: none;
+  }
+
+  &__contacts {
+    position: absolute;
+    inset: 0;
     pointer-events: none;
   }
 
@@ -271,6 +281,10 @@ function choose(index) {
 
   &--active {
     cursor: inherit;
+  }
+
+  &__drop {
+    display: block;
   }
 
   &__image {

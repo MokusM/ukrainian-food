@@ -14,4 +14,5 @@ export const labels = {
   menu: 'Меню',
   hint: 'гортайте стіл',
   dishes: 'Страви на столі',
+  loading: 'Накриваємо на стіл',
 }
