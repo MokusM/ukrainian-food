@@ -142,6 +142,7 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
 <template>
   <section ref="root" class="hero" :class="{ 'hero--hidden': !loaded, 'hero--staging': staging }">
     <div class="hero__frame" :style="frame">
+      <SiteHeader />
       <SceneBackdrop :layout="layout" />
       <FloatingIngredients
         :id="dish.id"
@@ -211,7 +212,6 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         @select="select"
         @toggle="toggle"
       />
-      <SiteHeader />
     </div>
     <StitchBand class="hero__band" :width="width" :cell="cell" :dish="dish" :waiting="!revealed" />
   </section>

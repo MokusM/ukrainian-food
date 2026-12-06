@@ -52,6 +52,26 @@ img {
   -webkit-user-drag: none;
 }
 
+.skip {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 200;
+  padding: 12px 18px;
+  font-size: 16px;
+  color: var(--text);
+  background: var(--dish-deep);
+
+  &:not(:focus) {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}
+
 :focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 4px;
