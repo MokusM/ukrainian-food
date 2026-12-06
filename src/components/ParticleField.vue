@@ -26,6 +26,8 @@ let time = 0
 
 const sheet = 64
 const disc = 18
+const fade = 28
+const falloff = [[6, 1], [10, 0.96], [13, 0.84], [15, 0.69], [17, 0.51], [19, 0.31], [21, 0.16], [23, 0.07], [25, 0.02], [fade, 0]]
 const sprites = new Map()
 
 function sprite(color) {
@@ -34,11 +36,14 @@ function sprite(color) {
     canvas.width = sheet
     canvas.height = sheet
     const pen = canvas.getContext('2d')
-    pen.filter = 'blur(4px)'
+    const center = sheet / 2
+    const mask = pen.createRadialGradient(center, center, 0, center, center, fade)
+    falloff.forEach(([radius, alpha]) => mask.addColorStop(radius / fade, `rgba(0, 0, 0, ${alpha})`))
     pen.fillStyle = color
-    pen.beginPath()
-    pen.arc(sheet / 2, sheet / 2, disc, 0, Math.PI * 2)
-    pen.fill()
+    pen.fillRect(0, 0, sheet, sheet)
+    pen.globalCompositeOperation = 'destination-in'
+    pen.fillStyle = mask
+    pen.fillRect(0, 0, sheet, sheet)
     sprites.set(color, canvas)
   }
   return sprites.get(color)
