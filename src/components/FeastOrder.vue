@@ -188,7 +188,8 @@ onBeforeUnmount(() => context?.revert())
     column-gap: u(32);
     align-items: center;
     padding: u(90) u(96);
-    color: #f6e7d2;
+    --text: #f6e7d2;
+    color: var(--text);
     background: radial-gradient(60% 120% at 25% 50%, var(--eve) 0%, var(--eve-deep) 100%);
     overflow: hidden;
   }
