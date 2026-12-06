@@ -153,4 +153,14 @@ onBeforeUnmount(() => triggers.forEach((trigger) => trigger.kill()))
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro__link {
+    transition: background-color 0.3s;
+
+    &:hover {
+      padding-left: 0;
+    }
+  }
+}
 </style>

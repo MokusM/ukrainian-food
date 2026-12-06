@@ -266,4 +266,14 @@ onBeforeUnmount(() => context?.revert())
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .feast__plate {
+    transition: none;
+
+    &:hover {
+      transform: none;
+    }
+  }
+}
 </style>

@@ -373,6 +373,24 @@ useIntersectionObserver(
     animation: none;
   }
 
+  .atlas__item {
+    transition: background-color 0.3s;
+
+    &:hover,
+    &--on {
+      padding-left: 0;
+    }
+  }
+
+  .atlas__mark {
+    transition: opacity 0.5s;
+
+    &:hover,
+    &--on {
+      scale: none;
+    }
+  }
+
   .atlas--sewn .atlas__mark {
     transition-delay: 0s;
   }

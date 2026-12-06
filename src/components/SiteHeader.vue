@@ -126,4 +126,15 @@ const open = ref(false)
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .header__nav,
+  .header__burger {
+    transition: none;
+  }
+
+  .header__nav {
+    transform: none;
+  }
+}
 </style>
