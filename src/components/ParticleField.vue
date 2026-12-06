@@ -1,6 +1,7 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useDocumentVisibility } from '@vueuse/core'
+import { parallax as depths } from '@/constants/scene'
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -10,7 +11,7 @@ const props = defineProps({
   origin: { type: Object, required: true },
   avoid: { type: Object, required: true },
   paused: { type: Boolean, default: false },
-  shift: { type: Object, required: true },
+  pointer: { type: Object, required: true },
   reduced: { type: Boolean, default: false },
 })
 
@@ -131,8 +132,8 @@ function draw() {
     if (item.age < item.delay) continue
     const appear = Math.min(1, (item.age - item.delay) / 0.25)
     const parallax = 0.25 + item.depth * 0.75
-    const x = item.x + Math.sin(time * item.speed + item.phase) * item.wobble + props.shift.x * parallax
-    const y = item.y + Math.cos(time * item.speed * 0.8 + item.phase) * item.wobble + props.shift.y * parallax
+    const x = item.x + Math.sin(time * item.speed + item.phase) * item.wobble - props.pointer.x * depths.near * parallax
+    const y = item.y + Math.cos(time * item.speed * 0.8 + item.phase) * item.wobble - props.pointer.y * depths.near * 0.6 * parallax
     const away = item.travel && !item.leaving ? Math.hypot(item.x - item.tx, item.y - item.ty) / item.travel : 0
     const radius = item.radius * (1 + away * 1.6)
     context.globalAlpha = item.alpha * appear * Math.max(item.fade, 0)

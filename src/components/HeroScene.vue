@@ -26,8 +26,9 @@ const { loaded, revealed, wait, decodeImage, decodeSource } = useEntrance()
 const staged = ref(false)
 const entered = ref(false)
 const layers = useIngredients(dish, neighbours, layout)
-const shift = useParallax(reduced)
-const { playing, progress, toggle } = useAutoplay(computed(() => visible.value && staged.value))
+const controls = ref(null)
+const pointer = useParallax(root, computed(() => !reduced.value && !still.value))
+const { playing, toggle } = useAutoplay(computed(() => visible.value && staged.value), computed(() => controls.value?.bar))
 
 const table = new URLSearchParams(location.search).get('table') === 'rushnyk' ? 'rushnyk' : 'cloth'
 const cell = computed(() => (mobile.value ? 2.4 : 3.4) * Math.max(scale.value, 0.8))
@@ -146,7 +147,6 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         :id="dish.id"
         depth="far"
         :items="layers.far.value"
-        :shift="shift.far.value"
         :origin="origin"
         :reduced="reduced || still"
       />
@@ -164,7 +164,6 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         :id="dish.id"
         depth="mid"
         :items="layers.mid.value"
-        :shift="shift.mid.value"
         :origin="origin"
         :reduced="reduced || still"
       />
@@ -172,7 +171,6 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         :id="dish.id"
         depth="near"
         :items="layers.near.value"
-        :shift="shift.near.value"
         :origin="origin"
         :reduced="reduced || still"
       />
@@ -180,7 +178,6 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         :id="dish.id"
         depth="close"
         :items="layers.close.value"
-        :shift="shift.close.value"
         :origin="origin"
         :reduced="reduced || still"
       />
@@ -191,7 +188,7 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         :scale="scale"
         :origin="origin"
         :avoid="plate"
-        :shift="shift.near.value"
+        :pointer="pointer"
         :reduced="reduced"
         :paused="!visible || !staged"
       />
@@ -205,10 +202,10 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         :reduced="reduced || still"
       />
       <DishControls
+        ref="controls"
         :dishes="dishes"
         :active="active"
         :playing="playing"
-        :progress="progress"
         @prev="prev"
         @next="next"
         @select="select"

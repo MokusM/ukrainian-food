@@ -7,7 +7,7 @@ const count = dishes.length
 const step = 360 / count
 const rotation = ref(0)
 const active = ref(0)
-const elapsed = ref(0)
+const clock = { elapsed: 0 }
 const holding = ref(false)
 const still = ref(false)
 const motion = usePreferredReducedMotion()
@@ -17,7 +17,7 @@ const wrap = (i) => ((i % count) + count) % count
 
 function turnTo(value, duration = 1.2, ease = 'power3.inOut') {
   target = value
-  elapsed.value = 0
+  clock.elapsed = 0
   holding.value = false
   active.value = wrap(Math.round(value / step))
   gsap.to(rotation, {
@@ -44,7 +44,7 @@ function select(index) {
 
 function drag(value) {
   gsap.killTweensOf(rotation)
-  elapsed.value = 0
+  clock.elapsed = 0
   holding.value = true
   rotation.value = value
   active.value = wrap(Math.round(value / step))
@@ -75,7 +75,7 @@ export function useMenu() {
     step,
     rotation,
     active,
-    elapsed,
+    clock,
     holding,
     still,
     dish,

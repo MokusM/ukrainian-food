@@ -1,20 +1,34 @@
-import { computed } from 'vue'
-import { useMouse, useWindowSize } from '@vueuse/core'
-import { parallax } from '@/constants/scene'
+import { watch } from 'vue'
+import { useEventListener } from '@vueuse/core'
 
-export function useParallax(reduced) {
-  const { x, y, sourceType } = useMouse({ touch: false, type: 'client' })
-  const { width, height } = useWindowSize()
+export function useParallax(target, enabled) {
+  const pointer = { x: 0, y: 0 }
+  let frame = 0
 
-  const offset = (layer) =>
-    computed(() => {
-      if (reduced.value || sourceType.value !== 'mouse') return { x: 0, y: 0 }
-      const depth = parallax[layer]
-      return {
-        x: -(x.value / width.value - 0.5) * depth,
-        y: -(y.value / height.value - 0.5) * depth * 0.6,
-      }
-    })
+  const paint = () => {
+    frame = 0
+    target.value?.style.setProperty('--pointer-x', pointer.x.toFixed(4))
+    target.value?.style.setProperty('--pointer-y', pointer.y.toFixed(4))
+  }
 
-  return { far: offset('far'), mid: offset('mid'), near: offset('near'), close: offset('close') }
+  useEventListener(
+    window,
+    'pointermove',
+    (event) => {
+      if (event.pointerType !== 'mouse' || !enabled.value) return
+      pointer.x = event.clientX / window.innerWidth - 0.5
+      pointer.y = event.clientY / window.innerHeight - 0.5
+      if (!frame) frame = requestAnimationFrame(paint)
+    },
+    { passive: true },
+  )
+
+  watch(enabled, (value) => {
+    if (value) return
+    pointer.x = 0
+    pointer.y = 0
+    paint()
+  })
+
+  return pointer
 }

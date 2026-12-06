@@ -1,14 +1,18 @@
 <script setup>
+import { ref } from 'vue'
 import { labels } from '@/constants/site'
 
 defineProps({
   dishes: { type: Array, required: true },
   active: { type: Number, required: true },
   playing: { type: Boolean, required: true },
-  progress: { type: Number, required: true },
 })
 
 defineEmits(['prev', 'next', 'select', 'toggle'])
+
+const bar = ref(null)
+
+defineExpose({ bar })
 </script>
 
 <template>
@@ -27,7 +31,7 @@ defineEmits(['prev', 'next', 'select', 'toggle'])
       >
         <svg v-if="playing" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg>
         <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L18.5 12z" /></svg>
-        <span class="controls__progress" :style="{ transform: `scaleX(${progress})` }" />
+        <span ref="bar" class="controls__progress" />
       </button>
       <span class="controls__hint">{{ labels.hint }}</span>
     </div>
@@ -91,6 +95,7 @@ defineEmits(['prev', 'next', 'select', 'toggle'])
     bottom: -1.5px;
     height: 2px;
     background: var(--text);
+    transform: scaleX(var(--progress, 0));
     transform-origin: 0 50%;
   }
 

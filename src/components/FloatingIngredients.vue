@@ -1,11 +1,11 @@
 <script setup>
 import gsap from 'gsap'
+import { parallax } from '@/constants/scene'
 
 const props = defineProps({
   id: { type: String, required: true },
   depth: { type: String, required: true },
   items: { type: Array, required: true },
-  shift: { type: Object, required: true },
   origin: { type: Object, required: true },
   reduced: { type: Boolean, default: false },
 })
@@ -91,7 +91,7 @@ function floatStyle(item) {
   <div
     class="layer"
     :class="`layer--${depth}`"
-    :style="{ transform: `translate(${shift.x}px, ${shift.y}px)` }"
+    :style="{ '--depth': parallax[depth] }"
     aria-hidden="true"
   >
     <Transition :css="false" @enter="enter" @leave="leave">
@@ -113,6 +113,7 @@ function floatStyle(item) {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  transform: translate(calc(var(--pointer-x, 0) * var(--depth) * -1px), calc(var(--pointer-y, 0) * var(--depth) * -0.6px));
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 
   &__group {
