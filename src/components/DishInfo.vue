@@ -50,7 +50,7 @@ function leave(el, done) {
 </script>
 
 <template>
-  <section class="info" :class="`info--${part}`" :aria-live="part === 'front' ? (announce ? 'polite' : 'off') : null">
+  <section class="info" :class="`info--${part}`" :aria-live="announce ? 'polite' : 'off'">
     <Transition :css="false" @enter="enter" @leave="leave">
       <div :key="dish.id" class="info__body">
         <p class="info__count info__fade">{{ pad(index + 1) }} / {{ pad(count) }}<span class="info__place"> · {{ dish.place }}</span></p>

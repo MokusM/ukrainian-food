@@ -152,6 +152,7 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
       />
       <DishInfo
         part="back"
+        :announce="!playing"
         :dish="dish"
         :index="active"
         :count="dishes.length"
