@@ -15,14 +15,16 @@ const props = defineProps({
 const pad = (n) => String(n).padStart(2, '0')
 const chars = computed(() => [...props.dish.name])
 const fontsReady = ref(false)
-document.fonts.ready.then(() => { fontsReady.value = true })
 const context = document.createElement('canvas').getContext('2d')
+document.fonts.ready.then(() => {
+  context.font = '900 100px Unbounded'
+  fontsReady.value = true
+})
 
 const titleSize = computed(() => {
   const [max, room] = props.mobile ? [90, 350] : [200, 900]
   let width = chars.value.length * 96
   if (fontsReady.value) {
-    context.font = '900 100px Unbounded'
     width = context.measureText(props.dish.name).width * 0.98
   }
   return `${Math.min(max, (room * 100) / width).toFixed(1)}px`
