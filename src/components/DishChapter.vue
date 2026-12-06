@@ -89,6 +89,8 @@ onBeforeUnmount(() => context?.revert())
           :src="`${base}img/dishes/${dish.id}-1100.webp`"
           :srcset="dishSet"
           sizes="(max-width: 767px) 100vw, 55vw"
+          width="1100"
+          :height="Math.round(1100 * dish.plate.ratio)"
           :alt="dish.name"
           loading="lazy" decoding="async"
           draggable="false"
@@ -352,6 +354,7 @@ onBeforeUnmount(() => context?.revert())
 
     &__media {
       order: 2;
+      align-self: stretch;
       margin: -6vw -4vw 0;
     }
 

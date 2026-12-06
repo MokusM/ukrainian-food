@@ -1,6 +1,7 @@
 <script setup>
-import { watch } from 'vue'
+import { onBeforeUnmount, onMounted, watch } from 'vue'
 import gsap from 'gsap'
+import { ScrollTrigger } from '@/utils/gsap'
 import HeroScene from '@/components/HeroScene.vue'
 import DishStory from '@/components/DishStory.vue'
 import StitchMap from '@/components/StitchMap.vue'
@@ -26,6 +27,22 @@ watch(
   },
   { immediate: true },
 )
+
+let timer = 0
+const refresh = () => {
+  clearTimeout(timer)
+  timer = setTimeout(() => ScrollTrigger.refresh(), 200)
+}
+
+onMounted(() => {
+  document.addEventListener('load', refresh, true)
+  document.fonts.ready.then(refresh)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('load', refresh, true)
+  clearTimeout(timer)
+})
 </script>
 
 <template>

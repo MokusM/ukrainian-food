@@ -57,7 +57,7 @@ onBeforeUnmount(() => context?.revert())
               :href="`#story-${id}`"
               :aria-label="byId[id].name"
             >
-              <img :src="image(id)" alt="" loading="lazy" decoding="async" draggable="false">
+              <img :src="image(id)" alt="" width="1100" :height="Math.round(1100 * byId[id].plate.ratio)" loading="lazy" decoding="async" draggable="false">
             </a>
           </div>
           <p class="feast__step-text">{{ step.text }}</p>
@@ -66,7 +66,7 @@ onBeforeUnmount(() => context?.revert())
     </div>
     <div class="feast__eve" :style="{ '--eve': eve.colors.dish, '--eve-deep': eve.colors.deep }">
       <a class="feast__eve-dish" :href="`#story-${eve.id}`" :aria-label="eve.name">
-        <img :src="`${base}img/dishes/${eve.id}-1100.webp`" alt="" loading="lazy" decoding="async" draggable="false">
+        <img :src="`${base}img/dishes/${eve.id}-1100.webp`" alt="" width="1100" :height="Math.round(1100 * eve.plate.ratio)" loading="lazy" decoding="async" draggable="false">
       </a>
       <div class="feast__eve-body">
         <h3 class="feast__eve-title">{{ feast.eve.title }}</h3>
