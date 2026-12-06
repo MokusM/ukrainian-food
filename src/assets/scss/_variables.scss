@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 $font-display: 'Unbounded', sans-serif;
 $font-text: 'Arsenal', sans-serif;
 $linen: #efe2cb;
@@ -15,6 +17,10 @@ $mobile: '(max-width: 767px), (max-aspect-ratio: 9/10)';
   --dish-deep: #000;
   --ground: #000;
   --text: #2a1606;
+}
+
+@function readable($px) {
+  @return max(#{$px}px, calc(max(0.75rem, #{math.div($px * 0.75, 16)}rem) / var(--scale, 1)));
 }
 
 @function u($n) {

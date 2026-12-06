@@ -60,8 +60,10 @@ function leave(el, done) {
           </span>
           <span v-if="dish.note" class="info__note info__fade" aria-hidden="true">{{ dish.note }}</span>
         </h1>
-        <p class="info__text info__fade">{{ dish.description }}</p>
-        <p class="info__list info__fade">{{ dish.ingredients.join(' · ') }}</p>
+        <div class="info__about">
+          <p class="info__text info__fade">{{ dish.description }}</p>
+          <p class="info__list info__fade">{{ dish.ingredients.join(' · ') }}</p>
+        </div>
         <p class="info__side info__fade">{{ dish.place }}</p>
       </div>
     </Transition>
@@ -94,7 +96,7 @@ function leave(el, done) {
 
   &__count {
     font-family: $font-display;
-    font-size: 14px;
+    font-size: readable(14);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     opacity: 0.75;
@@ -123,7 +125,7 @@ function leave(el, done) {
     display: block;
     margin-top: 12px;
     font-family: $font-text;
-    font-size: 40px;
+    font-size: readable(40);
     font-style: italic;
     font-weight: 400;
     line-height: 1;
@@ -132,13 +134,13 @@ function leave(el, done) {
 
   &__text {
     max-width: 420px;
-    font-size: 21px;
+    font-size: readable(21);
     line-height: 1.4;
   }
 
   &__list {
     margin-top: 24px;
-    font-size: 15px;
+    font-size: readable(15);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     opacity: 0.75;
@@ -156,12 +158,13 @@ function leave(el, done) {
     align-items: center;
     gap: 14px;
     font-family: $font-display;
-    font-size: 12px;
+    font-size: readable(12);
     letter-spacing: 0.3em;
     text-transform: uppercase;
     white-space: nowrap;
     writing-mode: vertical-rl;
     opacity: 0.7;
+    translate: 0 calc(max(0, 1 - var(--scale, 1)) * -100%);
 
     &::before {
       content: '';
@@ -179,8 +182,10 @@ function leave(el, done) {
     &__count {
       position: absolute;
       left: 22px;
-      top: 84px;
-      font-size: 10px;
+      bottom: 745px;
+      font-size: readable(12);
+      line-height: 1.25;
+      white-space: nowrap;
     }
 
     &__place {
@@ -200,23 +205,31 @@ function leave(el, done) {
 
     &__note {
       margin-top: 4px;
-      font-size: 24px;
+      font-size: readable(24);
     }
 
-    &__text {
+    &__about {
       position: absolute;
       left: 22px;
       right: 22px;
       top: 618px;
-      font-size: 16px;
+      height: 97px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    &__text {
+      flex-shrink: 0;
+      min-height: 82px;
+      font-size: readable(16);
     }
 
     &__list {
-      position: absolute;
-      left: 22px;
-      top: 700px;
       margin: 0;
-      font-size: 11px;
+      font-size: readable(12);
+      flex-shrink: 0;
+      line-height: 1.25;
     }
   }
 }

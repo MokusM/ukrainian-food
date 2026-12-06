@@ -18,6 +18,7 @@ export function useLayout(target) {
       width: `${w}px`,
       height: `${h}px`,
       transform: `translate(${x}px, ${y}px) scale(${scale.value})`,
+      '--scale': scale.value,
     }
   })
 

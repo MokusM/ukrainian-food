@@ -40,7 +40,7 @@ const open = ref(false)
   &__logo {
     font-family: $font-display;
     font-weight: 700;
-    font-size: 22px;
+    font-size: readable(22);
     letter-spacing: 0.02em;
     text-transform: uppercase;
   }
@@ -48,7 +48,7 @@ const open = ref(false)
   &__nav {
     display: flex;
     gap: 40px;
-    font-size: 17px;
+    font-size: readable(17);
   }
 
   &__link {
@@ -64,7 +64,7 @@ const open = ref(false)
     display: none;
     align-items: center;
     gap: 10px;
-    font-size: 15px;
+    font-size: readable(15);
   }
 
   &__burger {
@@ -83,7 +83,7 @@ const open = ref(false)
     align-items: center;
 
     &__logo {
-      font-size: 15px;
+      font-size: readable(15);
     }
 
     &__nav {
@@ -94,7 +94,7 @@ const open = ref(false)
       gap: 0;
       min-width: 190px;
       padding: 8px 18px;
-      font-size: 18px;
+      font-size: readable(18);
       background: var(--ground);
       border: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
       visibility: hidden;
