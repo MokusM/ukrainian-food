@@ -141,6 +141,8 @@ useIntersectionObserver(
           :href="`#story-${mark.dish.id}`"
           @mouseenter="focus = mark.dish.id"
           @mouseleave="focus = null"
+          @focus="focus = mark.dish.id"
+          @blur="focus = null"
         >
           <img :src="`${base}img/dishes/${mark.dish.id}-600.webp`" alt="" loading="lazy" decoding="async" draggable="false">
           <span>{{ mark.dish.name }}</span>
@@ -347,7 +349,13 @@ useIntersectionObserver(
       width: 13%;
 
       span {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
       }
     }
   }
