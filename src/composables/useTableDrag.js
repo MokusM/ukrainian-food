@@ -18,6 +18,10 @@ export function useTableDrag(target, distance, scale) {
 
   useEventListener(target, 'pointermove', (event) => {
     if (!start || event.pointerId !== start.id) return
+    if (!event.buttons) {
+      end(event)
+      return
+    }
     const dx = event.clientX - start.x
     if (!moved && Math.abs(dx) < 8) return
     if (!moved) target.value.setPointerCapture(start.id)
@@ -27,17 +31,20 @@ export function useTableDrag(target, distance, scale) {
     if (dt > 0) last = { x: event.clientX, t: event.timeStamp, v: (event.clientX - last.x) / dt }
   })
 
-  const end = (event) => {
-    if (!start) return
+  function end(event) {
+    if (!start || event.pointerId !== start.id) return
     if (moved) {
       const fresh = event.timeStamp - last.t < 120
       release(fresh ? -toDegrees(last.v * 240) : 0)
+      setTimeout(() => {
+        moved = false
+      })
     }
     start = null
   }
 
-  useEventListener(target, 'pointerup', end)
-  useEventListener(target, 'pointercancel', end)
+  useEventListener(window, 'pointerup', end)
+  useEventListener(window, 'pointercancel', end)
 
   return { dragged: () => moved }
 }
