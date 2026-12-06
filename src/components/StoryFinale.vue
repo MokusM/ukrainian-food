@@ -81,7 +81,7 @@ function backToTable() {
     padding-top: u(24);
     font-size: u(15);
     border-top: 1px solid color-mix(in srgb, var(--text) 25%, transparent);
-    opacity: 0.8;
+    opacity: muted(0.8);
   }
 
   &__credit {

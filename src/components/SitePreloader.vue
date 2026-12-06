@@ -210,7 +210,7 @@ onBeforeUnmount(() => {
     span {
       font-size: 17px;
       font-style: italic;
-      opacity: 0.7;
+      opacity: muted(0.7);
     }
   }
 

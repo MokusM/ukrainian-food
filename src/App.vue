@@ -16,11 +16,13 @@ prepare(Math.max(0, dishes.findIndex((item) => `#${item.id}` === location.hash))
 watch(
   dish,
   (current, previous) => {
+    gsap.set(document.documentElement, { '--fade': current.colors.fade ?? 1 })
     gsap.to(document.documentElement, {
       '--dish': current.colors.dish,
       '--dish-deep': current.colors.deep,
       '--ground': current.colors.ground ?? current.colors.deep,
       '--text': current.colors.text,
+      '--shade': current.colors.shade ?? 0.38,
       duration: reduced.value || !previous ? 0 : 1.1,
       ease: 'power2.inOut',
     })

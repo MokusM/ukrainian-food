@@ -83,7 +83,7 @@ onBeforeUnmount(() => triggers.forEach((trigger) => trigger.kill()))
   &__text {
     font-size: u(22);
     line-height: 1.5;
-    opacity: 0.9;
+    opacity: muted(0.9);
   }
 
   &__list {
@@ -110,7 +110,7 @@ onBeforeUnmount(() => triggers.forEach((trigger) => trigger.kill()))
     font-family: $font-display;
     font-size: u(12);
     letter-spacing: 0.2em;
-    opacity: 0.6;
+    opacity: muted(0.6);
   }
 
   &__name {
@@ -121,7 +121,7 @@ onBeforeUnmount(() => triggers.forEach((trigger) => trigger.kill()))
 
   &__place {
     font-size: u(16);
-    opacity: 0.7;
+    opacity: muted(0.7);
   }
 
   @include mobile {

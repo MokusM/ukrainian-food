@@ -43,7 +43,7 @@ onMounted(() => {
   context = gsap.context(() => {
     const reveal = { trigger: root.value, start: 'top 72%' }
     gsap.from('.chapter__title', { yPercent: 35, opacity: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: reveal })
-    gsap.from('.chapter__count', { y: 16, opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: reveal })
+    gsap.from('.chapter__count', { y: 16, opacity: 0, duration: 0.8, ease: 'power2.out', clearProps: 'opacity', scrollTrigger: reveal })
     gsap.from('.chapter__plate', {
       yPercent: 10,
       scale: 0.9,
@@ -58,6 +58,7 @@ onMounted(() => {
       duration: 0.9,
       ease: 'power2.out',
       stagger: 0.08,
+      clearProps: 'opacity',
       scrollTrigger: { trigger: '.chapter__body', start: 'top 82%' },
     })
     const drift = { trigger: root.value, start: 'top bottom', end: 'bottom top', scrub: true }
@@ -161,7 +162,7 @@ onBeforeUnmount(() => context?.revert())
     font-size: u(13);
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    opacity: 0.75;
+    opacity: muted(0.75);
   }
 
   &__title {
@@ -247,7 +248,7 @@ onBeforeUnmount(() => context?.revert())
     margin-top: u(18);
     font-size: u(19);
     line-height: 1.6;
-    opacity: 0.88;
+    opacity: muted(0.88);
   }
 
   &__serve {
@@ -260,7 +261,7 @@ onBeforeUnmount(() => context?.revert())
       font-size: u(12);
       letter-spacing: 0.3em;
       text-transform: uppercase;
-      opacity: 0.7;
+      opacity: muted(0.7);
     }
 
     dd {
@@ -290,7 +291,7 @@ onBeforeUnmount(() => context?.revert())
     span {
       font-size: u(16);
       line-height: 1.45;
-      opacity: 0.8;
+      opacity: muted(0.8);
     }
   }
 

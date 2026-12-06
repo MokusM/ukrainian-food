@@ -108,7 +108,7 @@ defineEmits(['prev', 'next', 'select', 'toggle'])
   &__dish {
     padding: 4px 0;
     font-size: readable(16);
-    opacity: 0.6;
+    opacity: muted(0.6);
     border-bottom: 1px solid transparent;
     transition: opacity 0.3s, border-color 0.3s;
 
@@ -136,7 +136,7 @@ defineEmits(['prev', 'next', 'select', 'toggle'])
       display: block;
       margin-left: auto;
       font-size: readable(14);
-      opacity: 0.65;
+      opacity: muted(0.65);
     }
 
     &__list {

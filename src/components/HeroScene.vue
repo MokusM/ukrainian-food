@@ -229,7 +229,7 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
   content-visibility: auto;
   contain-intrinsic-size: auto 100svh;
   background:
-    radial-gradient(70% 75% at 64% 46%, transparent 55%, rgba(8, 2, 2, 0.38) 100%),
+    radial-gradient(70% 75% at 64% 46%, transparent 55%, rgba(8, 2, 2, var(--shade)) 100%),
     radial-gradient(
       120% 95% at 66% 48%,
       var(--dish) 0%,
@@ -239,7 +239,7 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
 
   @include mobile {
     background:
-      radial-gradient(90% 60% at 50% 45%, transparent 50%, rgba(8, 2, 2, 0.38) 100%),
+      radial-gradient(90% 60% at 50% 45%, transparent 50%, rgba(8, 2, 2, var(--shade)) 100%),
       radial-gradient(
         150% 80% at 50% 48%,
         var(--dish) 0%,

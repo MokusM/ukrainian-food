@@ -99,7 +99,7 @@ function leave(el, done) {
     font-size: readable(14);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    opacity: 0.75;
+    opacity: muted(0.75);
   }
 
   &__title {
@@ -143,7 +143,7 @@ function leave(el, done) {
     font-size: readable(15);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    opacity: 0.75;
+    opacity: muted(0.75);
   }
 
   &__place {
@@ -163,7 +163,7 @@ function leave(el, done) {
     text-transform: uppercase;
     white-space: nowrap;
     writing-mode: vertical-rl;
-    opacity: 0.7;
+    opacity: muted(0.7);
     translate: 0 calc(max(0, 1 - var(--scale, 1)) * -100%);
 
     &::before {
