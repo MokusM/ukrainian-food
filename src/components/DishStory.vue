@@ -3,11 +3,11 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import DishChapter from '@/components/DishChapter.vue'
 import { useMenu } from '@/composables/useMenu'
 import { chapters, intro } from '@/constants/story'
+import { pad } from '@/utils/format'
 import { ScrollTrigger } from '@/utils/gsap'
 
 const { dishes, active, reduced, select } = useMenu()
 const root = ref(null)
-const pad = (n) => String(n).padStart(2, '0')
 let triggers = []
 
 onMounted(() => {

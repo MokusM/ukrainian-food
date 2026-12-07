@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import gsap from 'gsap'
+import { pad } from '@/utils/format'
 
 const props = defineProps({
   dish: { type: Object, required: true },
@@ -12,7 +13,6 @@ const props = defineProps({
   announce: { type: Boolean, default: true },
 })
 
-const pad = (n) => String(n).padStart(2, '0')
 const chars = computed(() => [...props.dish.name])
 const fontsReady = ref(false)
 const context = document.createElement('canvas').getContext('2d')

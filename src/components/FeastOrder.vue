@@ -1,16 +1,15 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useMenu } from '@/composables/useMenu'
+import { dishById } from '@/constants/dishes'
 import { feast } from '@/constants/story'
 import { gsap } from '@/utils/gsap'
+import { dishImage } from '@/utils/images'
 
-const { dishes, reduced } = useMenu()
+const { reduced } = useMenu()
 const root = ref(null)
-const base = import.meta.env.BASE_URL
 const numerals = ['I', 'II', 'III', 'IV']
-const byId = Object.fromEntries(dishes.map((dish) => [dish.id, dish]))
-const eve = byId[feast.eve.dish]
-const image = (id) => `${base}img/dishes/${id}-600.webp`
+const eve = dishById[feast.eve.dish]
 let context = null
 
 onMounted(() => {
@@ -55,9 +54,9 @@ onBeforeUnmount(() => context?.revert())
               :key="id"
               class="feast__plate"
               :href="`#story-${id}`"
-              :aria-label="byId[id].name"
+              :aria-label="dishById[id].name"
             >
-              <img :src="image(id)" alt="" width="1100" :height="Math.round(1100 * byId[id].plate.ratio)" loading="lazy" decoding="async" draggable="false">
+              <img :src="dishImage(id, 600)" alt="" width="1100" :height="Math.round(1100 * dishById[id].plate.ratio)" loading="lazy" decoding="async" draggable="false">
             </a>
           </div>
           <p class="feast__step-text">{{ step.text }}</p>
@@ -66,7 +65,7 @@ onBeforeUnmount(() => context?.revert())
     </div>
     <div class="feast__eve" :style="{ '--eve': eve.colors.dish, '--eve-deep': eve.colors.deep }">
       <a class="feast__eve-dish" :href="`#story-${eve.id}`" :aria-label="eve.name">
-        <img :src="`${base}img/dishes/${eve.id}-1100.webp`" alt="" width="1100" :height="Math.round(1100 * eve.plate.ratio)" loading="lazy" decoding="async" draggable="false">
+        <img :src="dishImage(eve.id, 1100)" alt="" width="1100" :height="Math.round(1100 * eve.plate.ratio)" loading="lazy" decoding="async" draggable="false">
       </a>
       <div class="feast__eve-body">
         <h3 class="feast__eve-title">{{ feast.eve.title }}</h3>

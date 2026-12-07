@@ -1,6 +1,7 @@
 <script setup>
 import gsap from 'gsap'
 import { parallax } from '@/constants/scene'
+import { outward } from '@/utils/outward'
 
 const props = defineProps({
   id: { type: String, required: true },
@@ -14,13 +15,6 @@ function pieces(el) {
   return [...el.querySelectorAll('.piece__fly')]
 }
 
-function outward(fly, distance) {
-  const dx = fly.parentElement.offsetLeft - props.origin.x
-  const dy = fly.parentElement.offsetTop - props.origin.y
-  const length = Math.hypot(dx, dy) || 1
-  return { x: (dx / length) * distance, y: (dy / length) * distance }
-}
-
 function enter(el, done) {
   const list = pieces(el)
   if (props.reduced || !list.length) {
@@ -28,7 +22,7 @@ function enter(el, done) {
     return
   }
   const reach = Math.max(el.offsetWidth, el.offsetHeight) * 0.7
-  const starts = list.map((fly) => outward(fly, reach))
+  const starts = list.map((fly) => outward(fly, props.origin, reach))
   gsap.fromTo(
     list,
     {
@@ -58,8 +52,8 @@ function leave(el, done) {
     return
   }
   gsap.to(list, {
-    x: (i, fly) => outward(fly, 160).x,
-    y: (i, fly) => outward(fly, 160).y - 40,
+    x: (i, fly) => outward(fly, props.origin, 160).x,
+    y: (i, fly) => outward(fly, props.origin, 160).y - 40,
     scale: 0.7,
     opacity: 0,
     duration: 0.5,

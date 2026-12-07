@@ -17,6 +17,7 @@ import { useParallax } from '@/composables/useParallax'
 import { useAutoplay } from '@/composables/useAutoplay'
 import { useEntrance } from '@/composables/useEntrance'
 import { frontPlate } from '@/composables/usePlates'
+import { outward } from '@/utils/outward'
 
 const root = ref(null)
 const visible = ref(true)
@@ -60,13 +61,6 @@ function collect() {
   ])
 }
 
-function away(fly, reach) {
-  const dx = fly.parentElement.offsetLeft - origin.value.x
-  const dy = fly.parentElement.offsetTop - origin.value.y
-  const length = Math.hypot(dx, dy) || 1
-  return { x: (dx / length) * reach, y: (dy / length) * reach }
-}
-
 function enter() {
   intro()
   if (reduced.value || still.value) {
@@ -106,7 +100,7 @@ function enter() {
     root.value.querySelectorAll('.layer').forEach((layer) => {
       const flies = [...layer.querySelectorAll('.piece__fly')]
       if (!flies.length) return
-      const starts = flies.map((fly) => away(fly, reach))
+      const starts = flies.map((fly) => outward(fly, origin.value, reach))
       timeline.fromTo(
         flies,
         { x: (i) => starts[i].x, y: (i) => starts[i].y, scale: 1.7, opacity: 0 },

@@ -4,10 +4,12 @@ import { useElementSize, useIntersectionObserver, useMediaQuery } from '@vueuse/
 import StitchBand from '@/components/StitchBand.vue'
 import { useMenu } from '@/composables/useMenu'
 import { mobileQuery } from '@/composables/useLayout'
+import { dishById } from '@/constants/dishes'
 import { atlas } from '@/constants/story'
+import { dishImage } from '@/utils/images'
 import map from '@/constants/map.json'
 
-const { dishes, reduced } = useMenu()
+const { reduced } = useMenu()
 const root = ref(null)
 const canvas = ref(null)
 const focus = ref(null)
@@ -15,12 +17,10 @@ const sewn = ref(false)
 const { width } = useElementSize(root)
 const mobile = useMediaQuery(mobileQuery)
 const cell = computed(() => (mobile.value ? 2.4 : 3.4))
-const base = import.meta.env.BASE_URL
 const rushnyk = { id: 'rushnyk', colors: { thread: '#a3162f', ink: '#1d1012' } }
 
 const size = 10
 const inset = size * 0.2
-const byId = Object.fromEntries(dishes.map((dish) => [dish.id, dish]))
 const everywhere = 'kutia'
 const codes = { ...map.codes, o: everywhere }
 
@@ -49,14 +49,14 @@ const rows = map.grid.flatMap((line, row) => {
 const stitches = rows.filter((item) => !item.hit)
 const hits = rows.filter((item) => item.hit)
 
-const legend = [...Object.values(map.codes), everywhere].map((id) => byId[id])
+const legend = [...Object.values(map.codes), everywhere].map((id) => dishById[id])
 const marks = Object.entries(map.centers).map(([id, center]) => ({
-  dish: byId[id],
+  dish: dishById[id],
   left: `${(center.x / map.cols) * 100}%`,
   top: `${(center.y / map.rows) * 100}%`,
 }))
 
-const color = (id) => byId[id].colors.dish
+const color = (id) => dishById[id].colors.dish
 const delay = (item) => {
   const lead = item.id === everywhere ? 0.2 : 1.1
   return `${(lead + item.row * 0.022).toFixed(3)}s`
@@ -144,7 +144,7 @@ useIntersectionObserver(
           @focus="focus = mark.dish.id"
           @blur="focus = null"
         >
-          <img :src="`${base}img/dishes/${mark.dish.id}-600.webp`" alt="" loading="lazy" decoding="async" draggable="false">
+          <img :src="dishImage(mark.dish.id, 600)" alt="" loading="lazy" decoding="async" draggable="false">
           <span>{{ mark.dish.name }}</span>
         </a>
       </div>

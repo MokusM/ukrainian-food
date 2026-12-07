@@ -114,3 +114,4 @@ const menu = [
 ]
 
 export const dishes = menu.map((dish) => (language === 'en' ? { ...dish, ...dish.en } : dish))
+export const dishById = Object.fromEntries(dishes.map((dish) => [dish.id, dish]))

@@ -5,6 +5,7 @@ import { usePlates } from '@/composables/usePlates'
 import { useTableDrag } from '@/composables/useTableDrag'
 import { tableAlt } from '@/constants/scene'
 import { labels } from '@/constants/site'
+import { dishImage, dishSrcset, tableImage, tableSrcset } from '@/utils/images'
 
 const props = defineProps({
   layout: { type: Object, required: true },
@@ -17,10 +18,7 @@ const geometry = computed(() => props.layout.table)
 const plates = usePlates(geometry, rotation, dishes, step)
 const { dragged } = useTableDrag(scene, computed(() => props.layout.drag), computed(() => props.scale))
 
-const base = import.meta.env.BASE_URL
 const edges = 10
-const tableSrcset = `${base}img/table/cloth-900.webp 900w, ${base}img/table/cloth-1600.webp 1600w`
-const plateSrcset = (id) => `${base}img/dishes/${id}-600.webp 600w, ${base}img/dishes/${id}-1100.webp 1100w`
 
 const sceneStyle = computed(() => ({
   perspective: `${geometry.value.perspective}px`,
@@ -105,7 +103,7 @@ function choose(index) {
       />
       <img
         class="table__top"
-        :src="`${base}img/table/cloth-1600.webp`"
+        :src="tableImage(1600)"
         :srcset="tableSrcset"
         sizes="(max-width: 767px) 130vw, 60vw"
         :alt="tableAlt"
@@ -129,8 +127,8 @@ function choose(index) {
       <span class="plate__drop">
         <img
           class="plate__image"
-          :src="`${base}img/dishes/${plate.dish.id}-1100.webp`"
-          :srcset="plateSrcset(plate.dish.id)"
+          :src="dishImage(plate.dish.id, 1100)"
+          :srcset="dishSrcset(plate.dish.id)"
           sizes="(max-width: 767px) 75vw, 38vw"
           alt=""
           draggable="false"

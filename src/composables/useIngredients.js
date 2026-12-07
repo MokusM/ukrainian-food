@@ -1,13 +1,11 @@
 import { computed, watch } from 'vue'
-
-const base = import.meta.env.BASE_URL
-const source = (name) => `${base}img/pieces/${name}.webp`
+import { pieceImage } from '@/utils/images'
 
 export function useIngredients(dish, neighbours, layout) {
   const place = (names, slots, shift = 0) =>
     names.map((name, i) => ({
       name,
-      src: source(name),
+      src: pieceImage(name),
       ...slots[i],
       duration: 3.2 + ((i + shift) % 4) * 0.6,
       delay: -(i + shift) * 0.9,
@@ -22,7 +20,7 @@ export function useIngredients(dish, neighbours, layout) {
 
   watch(
     neighbours,
-    (list) => list.forEach((item) => [...item.pieces, ...item.close].forEach((name) => { new Image().src = source(name) })),
+    (list) => list.forEach((item) => [...item.pieces, ...item.close].forEach((name) => { new Image().src = pieceImage(name) })),
     { immediate: true },
   )
 

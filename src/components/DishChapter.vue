@@ -3,7 +3,9 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useElementSize } from '@vueuse/core'
 import { mobileQuery } from '@/composables/useLayout'
 import { labels } from '@/constants/site'
+import { pad } from '@/utils/format'
 import { gsap } from '@/utils/gsap'
+import { dishImage, dishSrcset, pieceImage } from '@/utils/images'
 
 const props = defineProps({
   dish: { type: Object, required: true },
@@ -14,18 +16,12 @@ const props = defineProps({
   reduced: { type: Boolean, default: false },
 })
 
-const base = import.meta.env.BASE_URL
 const root = ref(null)
 const head = ref(null)
 const title = ref(null)
 const { width: room } = useElementSize(head)
 const em = ref(0)
 const titleSize = computed(() => (em.value && room.value ? `min(calc(190 * var(--u)), ${((room.value / em.value) * 0.98).toFixed(1)}px)` : null))
-const pad = (n) => String(n).padStart(2, '0')
-const dishSet = computed(() =>
-  [600, 1100].map((width) => `${base}img/dishes/${props.dish.id}-${width}.webp ${width}w`).join(', '),
-)
-const piece = (name) => `${base}img/pieces/${name}.webp`
 let context = null
 
 async function measure() {
@@ -88,8 +84,8 @@ onBeforeUnmount(() => context?.revert())
       <div class="chapter__plate">
         <img
           class="chapter__dish"
-          :src="`${base}img/dishes/${dish.id}-1100.webp`"
-          :srcset="dishSet"
+          :src="dishImage(dish.id, 1100)"
+          :srcset="dishSrcset(dish.id)"
           sizes="(max-width: 767px) 100vw, 55vw"
           width="1100"
           :height="Math.round(1100 * dish.plate.ratio)"
@@ -99,7 +95,7 @@ onBeforeUnmount(() => context?.revert())
         >
       </div>
       <span v-for="(name, i) in story.pieces" :key="name" class="chapter__piece" :class="`chapter__piece--${i}`">
-        <img :src="piece(name)" alt="" loading="lazy" decoding="async" draggable="false">
+        <img :src="pieceImage(name)" alt="" loading="lazy" decoding="async" draggable="false">
       </span>
     </div>
     <div class="chapter__body">
