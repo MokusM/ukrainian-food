@@ -249,10 +249,6 @@ useIntersectionObserver(
     &--base {
       stroke-width: 1.6;
     }
-
-    &.dim {
-      opacity: 0.18 !important;
-    }
   }
 
   &--sewn &__stitch {
@@ -262,6 +258,10 @@ useIntersectionObserver(
 
   &--sewn &__stitch--base {
     opacity: 0.68;
+  }
+
+  &--sewn &__stitch.dim {
+    opacity: 0.18;
   }
 
   &__hit {

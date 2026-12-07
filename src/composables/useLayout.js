@@ -22,5 +22,5 @@ export function useLayout(target) {
     }
   })
 
-  return { width, height, mobile, layout, scale, frame }
+  return { width, mobile, layout, scale, frame }
 }
