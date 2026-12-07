@@ -4,6 +4,8 @@
 
 Сайт: https://mokusm.github.io/ukrainian-food/
 
+![Перший екран: борщ на круглому столі серед п’яти інших страв](docs/screenshot.webp)
+
 ## Запуск
 
 ```
@@ -86,7 +88,7 @@ npm run map -- geoBoundaries-UKR-ADM1_simplified.geojson
 
 ## Картинки
 
-Кадри згенеровано в Higgsfield; оригінали PNG лежать у портфоліо (`frames/ukrainian-food/series`). `npm run images` переводить їх у WebP:
+Кадри згенеровано в Higgsfield; оригінали PNG лежать у портфоліо (`frames/ukrainian-food/series`). `npm run images` переводить їх у WebP. Скрипту потрібні ffmpeg у `PATH` (з кодеком libwebp) і тека портфоліо поруч із цим репозиторієм: за замовчуванням він бере `../portfolio/frames/ukrainian-food/series`, інший шлях можна передати так: `npm run images -- шлях/до/series`. Що виходить:
 
 - `public/img/dishes` — страви в одному наборі матового чорного посуду (борщ і кутя в глибоких мисках, решта на пласких тарілках), 600 і 1100 px завширшки;
 - `public/img/table` — стіл, обрізаний до кола, 900 і 1600 px;
