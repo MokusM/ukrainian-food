@@ -1,6 +1,7 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import gsap from 'gsap'
+import { useTitleWidth } from '@/composables/useTitleWidth'
 import { pad } from '@/utils/format'
 
 const props = defineProps({
@@ -14,20 +15,12 @@ const props = defineProps({
 })
 
 const chars = computed(() => [...props.dish.name])
-const fontsReady = ref(false)
-const context = document.createElement('canvas').getContext('2d')
-document.fonts.ready.then(() => {
-  context.font = '900 100px Unbounded'
-  fontsReady.value = true
-})
+const titleWidth = useTitleWidth(() => props.dish.name)
 
 const titleSize = computed(() => {
   const [max, room] = props.mobile ? [90, 350] : [200, 900]
-  let width = chars.value.length * 96
-  if (fontsReady.value) {
-    width = context.measureText(props.dish.name).width * 0.98
-  }
-  return `${Math.min(max, (room * 100) / width).toFixed(1)}px`
+  const width = titleWidth.value * 0.98 || chars.value.length * 0.96
+  return `${Math.min(max, room / width).toFixed(1)}px`
 })
 
 function enter(el, done) {

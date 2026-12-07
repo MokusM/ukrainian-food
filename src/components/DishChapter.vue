@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useElementSize } from '@vueuse/core'
+import { useTitleWidth } from '@/composables/useTitleWidth'
 import { imageSizes, mobileQuery } from '@/constants/breakpoint'
 import { labels } from '@/constants/site'
 import { pad } from '@/utils/format'
@@ -18,23 +19,12 @@ const props = defineProps({
 
 const root = ref(null)
 const head = ref(null)
-const title = ref(null)
 const { width: room } = useElementSize(head)
-const em = ref(0)
+const em = useTitleWidth(props.dish.name, -0.01)
 const titleSize = computed(() => (em.value && room.value ? `min(calc(190 * var(--u)), ${((room.value / em.value) * 0.98).toFixed(1)}px)` : null))
 let context = null
 
-async function measure() {
-  const { fontWeight, fontFamily } = getComputedStyle(title.value)
-  const font = `${fontWeight} 100px ${fontFamily}`
-  await document.fonts.load(font, props.dish.name)
-  const pen = document.createElement('canvas').getContext('2d')
-  pen.font = font
-  em.value = (pen.measureText(props.dish.name).width - props.dish.name.length) / 100
-}
-
 onMounted(() => {
-  measure()
   if (props.reduced) return
   const amp = window.matchMedia(mobileQuery).matches ? 0.4 : 1
   context = gsap.context(() => {
@@ -77,7 +67,7 @@ onBeforeUnmount(() => context?.revert())
   >
     <header ref="head" class="chapter__head">
       <p class="chapter__count">{{ pad(index + 1) }} / {{ pad(count) }} · {{ dish.place }}</p>
-      <h2 ref="title" class="chapter__title" :style="{ fontSize: titleSize }">{{ dish.name }}</h2>
+      <h2 class="chapter__title" :style="{ fontSize: titleSize }">{{ dish.name }}</h2>
       <p v-if="dish.note" class="chapter__note">{{ dish.note }}</p>
     </header>
     <div class="chapter__media">
