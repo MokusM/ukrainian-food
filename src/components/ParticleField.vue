@@ -24,6 +24,7 @@ let request = 0
 let last = 0
 let time = 0
 
+const pixelBudget = 1440 * 900 * 4
 const sheet = 64
 const disc = 18
 const fade = 28
@@ -109,9 +110,10 @@ function spawn(arrive) {
 
 function resize() {
   if (!canvas.value) return
-  const ratio = Math.min(window.devicePixelRatio || 1, 2) * props.scale
-  canvas.value.width = Math.round(props.layout.width * ratio)
-  canvas.value.height = Math.round(props.layout.height * ratio)
+  const { width, height } = props.layout
+  const ratio = Math.min(Math.min(window.devicePixelRatio || 1, 2) * props.scale, Math.sqrt(pixelBudget / (width * height)))
+  canvas.value.width = Math.round(width * ratio)
+  canvas.value.height = Math.round(height * ratio)
   context = canvas.value.getContext('2d')
   context.setTransform(ratio, 0, 0, ratio, 0, 0)
 }
@@ -198,7 +200,15 @@ watch(
   },
 )
 
-watch(() => [props.scale, props.layout], () => { resize(); draw() })
+watch(() => props.scale, () => { resize(); draw() })
+watch(
+  () => props.layout,
+  () => {
+    resize()
+    particles = spawn(false)
+    draw()
+  },
+)
 watch(() => [props.reduced, props.paused, visibility.value], start)
 
 onMounted(() => {
