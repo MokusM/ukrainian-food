@@ -88,9 +88,12 @@ watch(
 
 onMounted(() => {
   timer = setTimeout(complete, limit)
-  document.fonts.load(`700 1em Unbounded`, brand).then(() => {
-    lettered.value = true
-  })
+  document.fonts
+    .load('700 1em Unbounded', brand)
+    .catch(() => {})
+    .then(() => {
+      lettered.value = true
+    })
 })
 
 onBeforeUnmount(() => {
