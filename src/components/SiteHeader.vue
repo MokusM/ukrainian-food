@@ -1,8 +1,16 @@
 <script setup>
 import { ref } from 'vue'
+import { onKeyStroke } from '@vueuse/core'
 import { brand, labels, nav } from '@/constants/site'
 
-const open = ref(false)
+const open = defineModel('open', { type: Boolean, default: false })
+const toggle = ref(null)
+
+onKeyStroke('Escape', () => {
+  if (!open.value) return
+  open.value = false
+  toggle.value?.focus()
+})
 </script>
 
 <template>
@@ -19,7 +27,7 @@ const open = ref(false)
         {{ item.label }}
       </a>
     </nav>
-    <button class="header__menu" aria-controls="site-nav" :aria-expanded="open" @click="open = !open">
+    <button ref="toggle" class="header__menu" aria-controls="site-nav" :aria-expanded="open" @click="open = !open">
       {{ labels.menu }}
       <i class="header__burger" />
     </button>

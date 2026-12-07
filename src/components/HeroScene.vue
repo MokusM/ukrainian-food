@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import gsap from 'gsap'
-import { onKeyStroke, useIntersectionObserver } from '@vueuse/core'
+import { onKeyStroke, useEventListener, useIntersectionObserver } from '@vueuse/core'
 import SiteHeader from '@/components/SiteHeader.vue'
 import TableScene from '@/components/TableScene.vue'
 import FloatingIngredients from '@/components/FloatingIngredients.vue'
@@ -21,6 +21,8 @@ import { outward } from '@/utils/outward'
 
 const root = ref(null)
 const visible = ref(true)
+const focused = ref(false)
+const menuOpen = ref(false)
 const { width, mobile, layout, scale, frame } = useLayout(root)
 const { dishes, dish, active, neighbours, reduced, still, next, prev, select, intro } = useMenu()
 const { loaded, revealed, wait, decodeImage, decodeSource } = useEntrance()
@@ -29,7 +31,10 @@ const entered = ref(false)
 const layers = useIngredients(dish, neighbours, layout)
 const controls = ref(null)
 const pointer = useParallax(root, computed(() => !reduced.value && !still.value))
-const { playing, toggle } = useAutoplay(computed(() => visible.value && staged.value), computed(() => controls.value?.bar))
+const { playing, toggle } = useAutoplay(
+  computed(() => visible.value && staged.value && !focused.value && !menuOpen.value),
+  computed(() => controls.value?.bar),
+)
 
 const cell = computed(() => (mobile.value ? 2.4 : 3.4) * Math.max(scale.value, 0.8))
 const origin = computed(() => {
@@ -128,14 +133,22 @@ onMounted(() => {
 
 onBeforeUnmount(() => entrance?.revert())
 
-onKeyStroke('ArrowRight', () => visible.value && staged.value && next())
-onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
+useEventListener(root, 'focusin', (event) => {
+  focused.value = event.target.matches(':focus-visible')
+})
+useEventListener(root, 'focusout', () => {
+  focused.value = false
+})
+
+const plain = (event) => !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey
+onKeyStroke('ArrowRight', (event) => plain(event) && visible.value && staged.value && next())
+onKeyStroke('ArrowLeft', (event) => plain(event) && visible.value && staged.value && prev())
 </script>
 
 <template>
   <section ref="root" class="hero" :class="{ 'hero--hidden': !loaded, 'hero--staging': staging }">
     <div class="hero__frame" :style="frame">
-      <SiteHeader />
+      <SiteHeader v-model:open="menuOpen" />
       <SceneBackdrop :layout="layout" />
       <FloatingIngredients
         :id="dish.id"
