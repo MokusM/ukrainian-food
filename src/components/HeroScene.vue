@@ -30,7 +30,6 @@ const controls = ref(null)
 const pointer = useParallax(root, computed(() => !reduced.value && !still.value))
 const { playing, toggle } = useAutoplay(computed(() => visible.value && staged.value), computed(() => controls.value?.bar))
 
-const table = new URLSearchParams(location.search).get('table') === 'rushnyk' ? 'rushnyk' : 'cloth'
 const cell = computed(() => (mobile.value ? 2.4 : 3.4) * Math.max(scale.value, 0.8))
 const origin = computed(() => {
   const { x, y, size } = layout.value.table
@@ -160,7 +159,7 @@ onKeyStroke('ArrowLeft', () => visible.value && staged.value && prev())
         :mobile="mobile"
         :reduced="reduced || still"
       />
-      <TableScene :layout="layout" :scale="scale" :table="table" />
+      <TableScene :layout="layout" :scale="scale" />
       <FloatingIngredients
         :id="dish.id"
         depth="mid"

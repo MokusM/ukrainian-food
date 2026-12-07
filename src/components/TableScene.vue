@@ -3,13 +3,12 @@ import { computed, ref } from 'vue'
 import { useMenu } from '@/composables/useMenu'
 import { usePlates } from '@/composables/usePlates'
 import { useTableDrag } from '@/composables/useTableDrag'
-import { tables } from '@/constants/scene'
+import { tableAlt } from '@/constants/scene'
 import { labels } from '@/constants/site'
 
 const props = defineProps({
   layout: { type: Object, required: true },
   scale: { type: Number, required: true },
-  table: { type: String, default: 'cloth' },
 })
 
 const { dishes, step, rotation, active, select } = useMenu()
@@ -20,8 +19,7 @@ const { dragged } = useTableDrag(scene, computed(() => props.layout.drag), compu
 
 const base = import.meta.env.BASE_URL
 const edges = 10
-const photo = computed(() => tables[props.table])
-const tableSrcset = computed(() => `${base}img/table/${photo.value.image}-900.webp 900w, ${base}img/table/${photo.value.image}-1600.webp 1600w`)
+const tableSrcset = `${base}img/table/cloth-900.webp 900w, ${base}img/table/cloth-1600.webp 1600w`
 const plateSrcset = (id) => `${base}img/dishes/${id}-600.webp 600w, ${base}img/dishes/${id}-1100.webp 1100w`
 
 const sceneStyle = computed(() => ({
@@ -107,10 +105,10 @@ function choose(index) {
       />
       <img
         class="table__top"
-        :src="`${base}img/table/${photo.image}-1600.webp`"
+        :src="`${base}img/table/cloth-1600.webp`"
         :srcset="tableSrcset"
         sizes="(max-width: 767px) 130vw, 60vw"
-        :alt="photo.alt"
+        :alt="tableAlt"
         draggable="false"
       >
     </div>

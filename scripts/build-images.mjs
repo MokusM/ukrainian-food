@@ -8,10 +8,7 @@ const out = resolve('public/img')
 const dishes = ['borshch', 'varenyky', 'deruny', 'holubtsi', 'kutia', 'salo']
 const dishWidths = [600, 1100]
 
-const tables = {
-  cloth: { size: 1980, x: 30, y: 30 },
-  rushnyk: { size: 1940, x: 55, y: 54 },
-}
+const table = { size: 1980, x: 30, y: 30 }
 const tableWidths = [900, 1600]
 
 const pieces = {
@@ -88,15 +85,13 @@ for (const dish of dishes) {
   }
 }
 
-for (const [name, crop] of Object.entries(tables)) {
-  for (const width of tableWidths) {
-    webp(
-      join(source, 'table', `table-${name}.png`),
-      join(out, 'table', `${name}-${width}.webp`),
-      `crop=${crop.size}:${crop.size}:${crop.x}:${crop.y},scale=${width}:${width}:flags=lanczos`,
-      false,
-    )
-  }
+for (const width of tableWidths) {
+  webp(
+    join(source, 'table', 'table-cloth.png'),
+    join(out, 'table', `cloth-${width}.webp`),
+    `crop=${table.size}:${table.size}:${table.x}:${table.y},scale=${width}:${width}:flags=lanczos`,
+    false,
+  )
 }
 
 for (const [file, name] of Object.entries(pieces)) {
