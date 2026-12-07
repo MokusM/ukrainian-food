@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Сторінка відкривається на `http://localhost:5190`. `?table=rushnyk` показує другий варіант столу — дубовий з рушником.
+Сторінка відкривається на `http://localhost:5190`. `?table=rushnyk` показує другий варіант столу — дубовий з рушником. `?lang=en` — англійська версія.
 
 ## Як це влаштовано
 
@@ -48,6 +48,10 @@ npm run dev
 - фінал (`StoryFinale`) з кнопкою «Повернутися до столу».
 
 Тексти лежать у `src/constants/story.js`.
+
+## Мови
+
+Українська — за замовчуванням, `?lang=en` вмикає англійську. Мову читає `src/utils/language.js` один раз під час запуску. Англійські тексти стоять поруч з українськими: у `story.js` і `site.js` — двома наборами `uk` і `en`, у `dishes.js` — блоком `en` у кожній страві, у `scene.js` — `alt` столу. Назву вкладки, description і `<html lang>` перемикає інлайн-скрипт у `<head>` ще до першого кадру; сторінку малює Vue, тож українського тексту на англійській версії не видно жодного кадру. og-теги лишаються українськими: прев’ю посилань скриптів не виконують. Видимого перемикача мови немає: у шапці й футері для нього немає місця без зміни дизайну. Сторінка 404 теж перекладається, якщо в адресі є `?lang=en`.
 
 ## Широкі екрани
 
@@ -88,5 +92,16 @@ npm run map -- geoBoundaries-UKR-ADM1_simplified.geojson
 
 ## Вага першого екрана
 
-- ПК: ≈ 1.75 МБ — стіл 640 КБ, шість страв 545 КБ, інгредієнти поточної й двох сусідніх страв 480 КБ, JavaScript 95 КБ (gzip, разом із лендингом і мапою). Картинки розділів нижче вантажаться, коли до них догортають.
+- ПК: ≈ 1.75 МБ — стіл 640 КБ, шість страв 545 КБ, інгредієнти поточної й двох сусідніх страв 480 КБ, JavaScript 99 КБ (gzip, разом із лендингом, мапою й англійськими текстами). Картинки розділів нижче вантажаться, коли до них догортають.
 - Телефон: ≈ 1.5–1.75 МБ — стіл 640 КБ (він займає 130 % ширини екрана, тож уже з DPR 2 береться 1600 px), страви 300 КБ з DPR 2 (шість по 600 px і перша картинка розділів) або 530 КБ з DPR 3 (шість по 1100 px), інгредієнти й JavaScript ті самі.
+
+## English
+
+Zastillia ("the feast") is a promo concept for Ukrainian cuisine: six dishes from six regions. The first screen is a round table with six dishes that turns from one to the next, and the page color, title, ingredients and the embroidered band at the bottom change with it. Below it is a short story landing: a chapter for each dish and its region, a cross-stitched map of Ukraine and the order in which a feast is served. Live: https://mokusm.github.io/ukrainian-food/, in English: https://mokusm.github.io/ukrainian-food/?lang=en.
+
+- Stack: Vite, Vue 3, SCSS, GSAP with ScrollTrigger, VueUse. Run: `npm install`, `npm run dev` (port 5190, Node 22+); checks: `npm run lint`, `npm run build`.
+- Languages: Ukrainian by default, `?lang=en` switches to English. English texts sit next to the Ukrainian ones in `src/constants`. An inline script in `<head>` sets `<html lang>`, the tab title and the description before the first paint. Open Graph tags stay Ukrainian, since link previews don't run scripts.
+- The table is a top-down photo tilted with CSS `perspective` and `rotateX` and turned with `rotateZ`; `usePlates` places the dishes using the same projection. The table can be dragged with inertia, turned with the arrows, the ← → keys or a click on a dish, and it switches dishes on its own every 6 seconds.
+- Ingredients float in four parallax layers, crumbs and seeds are drawn on a canvas, and the embroidery is SVG cross-stitch restitched in each dish's colors.
+- `prefers-reduced-motion` gets a calm version without flights, floating or restitching.
+- The dish photos were generated in Higgsfield. Region borders on the map: geoBoundaries, OpenStreetMap data under ODbL.
