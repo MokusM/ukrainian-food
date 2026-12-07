@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { useMenu } from '@/composables/useMenu'
 import { usePlates } from '@/composables/usePlates'
 import { useTableDrag } from '@/composables/useTableDrag'
+import { imageSizes } from '@/constants/breakpoint'
 import { tableAlt } from '@/constants/scene'
 import { labels } from '@/constants/site'
 import { dishImage, dishSrcset, tableImage, tableSrcset } from '@/utils/images'
@@ -105,7 +106,7 @@ function choose(index) {
         class="table__top"
         :src="tableImage(1600)"
         :srcset="tableSrcset"
-        sizes="(max-width: 767px) 130vw, 60vw"
+        :sizes="imageSizes.table"
         :alt="tableAlt"
         draggable="false"
       >
@@ -129,7 +130,7 @@ function choose(index) {
           class="plate__image"
           :src="dishImage(plate.dish.id, 1100)"
           :srcset="dishSrcset(plate.dish.id)"
-          sizes="(max-width: 767px) 75vw, 38vw"
+          :sizes="imageSizes.plate"
           alt=""
           draggable="false"
           :style="{ filter: imageFilter(plate) }"

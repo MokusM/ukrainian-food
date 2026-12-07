@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useElementSize } from '@vueuse/core'
-import { mobileQuery } from '@/composables/useLayout'
+import { imageSizes, mobileQuery } from '@/constants/breakpoint'
 import { labels } from '@/constants/site'
 import { pad } from '@/utils/format'
 import { gsap } from '@/utils/gsap'
@@ -86,7 +86,7 @@ onBeforeUnmount(() => context?.revert())
           class="chapter__dish"
           :src="dishImage(dish.id, 1100)"
           :srcset="dishSrcset(dish.id)"
-          sizes="(max-width: 767px) 100vw, 55vw"
+          :sizes="imageSizes.chapter"
           width="1100"
           :height="Math.round(1100 * dish.plate.ratio)"
           :alt="dish.name"

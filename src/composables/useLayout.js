@@ -1,8 +1,7 @@
 import { computed } from 'vue'
 import { useElementSize, useMediaQuery } from '@vueuse/core'
+import { mobileQuery } from '@/constants/breakpoint'
 import { layouts } from '@/constants/scene'
-
-export const mobileQuery = '(max-width: 767px), (max-aspect-ratio: 9/10)'
 
 export function useLayout(target) {
   const { width, height } = useElementSize(target, { width: window.innerWidth, height: window.innerHeight })
