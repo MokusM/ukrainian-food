@@ -3,6 +3,7 @@ import { language } from '@/utils/language'
 const texts = {
   uk: {
     brand: 'Застілля',
+    heading: 'Застілля — українська кухня',
     nav: [
       { label: 'Страви', href: '#dishes' },
       { label: 'Мапа', href: '#map' },
@@ -23,6 +24,7 @@ const texts = {
   },
   en: {
     brand: 'Zastillia',
+    heading: 'Zastillia — Ukrainian cuisine',
     nav: [
       { label: 'Dishes', href: '#dishes' },
       { label: 'Map', href: '#map' },
@@ -43,4 +45,4 @@ const texts = {
   },
 }
 
-export const { brand, nav, labels } = texts[language]
+export const { brand, heading, nav, labels } = texts[language]

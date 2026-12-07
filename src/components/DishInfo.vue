@@ -60,12 +60,12 @@ function leave(el, done) {
     <Transition :css="false" @enter="enter" @leave="leave">
       <div :key="dish.id" class="info__body">
         <p class="info__count info__fade">{{ pad(index + 1) }} / {{ pad(count) }}<span class="info__place"> · {{ dish.place }}</span></p>
-        <h1 class="info__title" :style="{ fontSize: titleSize }" :aria-label="dish.note ? `${dish.name} ${dish.note}` : dish.name">
+        <h2 class="info__title" :style="{ fontSize: titleSize }" :aria-label="dish.note ? `${dish.name} ${dish.note}` : dish.name">
           <span class="info__line" aria-hidden="true">
             <span v-for="(char, i) in chars" :key="i" class="info__char">{{ char }}</span>
           </span>
           <span v-if="dish.note" class="info__note info__fade" aria-hidden="true">{{ dish.note }}</span>
-        </h1>
+        </h2>
         <div class="info__about">
           <p class="info__text info__fade">{{ dish.description }}</p>
           <p class="info__list info__fade">{{ dish.ingredients.join(' · ') }}</p>

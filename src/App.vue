@@ -9,7 +9,7 @@ import FeastOrder from '@/components/FeastOrder.vue'
 import StoryFinale from '@/components/StoryFinale.vue'
 import SitePreloader from '@/components/SitePreloader.vue'
 import { useMenu } from '@/composables/useMenu'
-import { labels } from '@/constants/site'
+import { heading, labels } from '@/constants/site'
 
 const { dishes, dish, reduced, prepare } = useMenu()
 prepare(Math.max(0, dishes.findIndex((item) => `#${item.id}` === location.hash)))
@@ -51,6 +51,7 @@ onBeforeUnmount(() => {
 <template>
   <a class="skip" href="#dishes">{{ labels.skip }}</a>
   <main class="page">
+    <h1 class="visually-hidden">{{ heading }}</h1>
     <HeroScene />
     <DishStory />
     <StitchMap />
