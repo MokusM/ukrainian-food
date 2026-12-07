@@ -9,7 +9,7 @@ import { ScrollTrigger } from '@/utils/gsap'
 let timer = 0
 const refresh = () => {
   clearTimeout(timer)
-  timer = setTimeout(() => ScrollTrigger.refresh(), 200)
+  timer = setTimeout(() => (ScrollTrigger.isScrolling() ? refresh() : ScrollTrigger.refresh()), 200)
 }
 
 onMounted(() => {
