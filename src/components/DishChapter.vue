@@ -5,7 +5,7 @@ import { useTitleWidth } from '@/composables/useTitleWidth'
 import { imageSizes, mobileQuery } from '@/constants/breakpoint'
 import { labels } from '@/constants/site'
 import { pad } from '@/utils/format'
-import { gsap } from '@/utils/gsap'
+import { gsap, ScrollTrigger } from '@/utils/gsap'
 import { dishImage, dishSrcset, pieceImage } from '@/utils/images'
 
 const props = defineProps({
@@ -49,6 +49,7 @@ onMounted(() => {
       scrollTrigger: { trigger: '.chapter__body', start: 'top 82%' },
     })
     const drift = { trigger: root.value, start: 'top bottom', end: 'bottom top', scrub: true }
+    ScrollTrigger.create({ trigger: root.value, start: drift.start, end: drift.end, toggleClass: 'chapter--drifting' })
     gsap.fromTo('.chapter__piece', { y: (i) => (70 + i * 50) * amp }, { y: (i) => -(90 + i * 60) * amp, ease: 'none', scrollTrigger: drift })
     gsap.fromTo('.chapter__plate', { y: 40 }, { y: -40, ease: 'none', scrollTrigger: drift })
   }, root.value)
@@ -177,10 +178,6 @@ onBeforeUnmount(() => context?.revert())
     pointer-events: none;
   }
 
-  &__plate {
-    will-change: transform;
-  }
-
   &__dish {
     width: 100%;
     height: auto;
@@ -189,7 +186,6 @@ onBeforeUnmount(() => context?.revert())
 
   &__piece {
     position: absolute;
-    will-change: transform;
 
     img {
       width: 100%;
@@ -217,6 +213,11 @@ onBeforeUnmount(() => context?.revert())
       width: 19%;
       rotate: -6deg;
     }
+  }
+
+  &--drifting &__plate,
+  &--drifting &__piece {
+    will-change: transform;
   }
 
   &__body {

@@ -91,7 +91,7 @@ function steamStyle(plate) {
   }
 }
 
-const shade = (near, depth) => near + (1 - near) * depth
+const shade = (near, depth) => (near + (1 - near) * depth).toFixed(2)
 const imageFilter = (plate) => `brightness(${shade(farShade.brightness, plate.depth)}) saturate(${shade(farShade.saturation, plate.depth)})`
 
 function choose(index) {
