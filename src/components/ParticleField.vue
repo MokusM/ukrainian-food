@@ -29,6 +29,8 @@ const disc = 18
 const fade = 28
 const falloff = [[6, 1], [10, 0.96], [13, 0.84], [15, 0.69], [17, 0.51], [19, 0.31], [21, 0.16], [23, 0.07], [25, 0.02], [fade, 0]]
 const sprites = new Map()
+const margin = { x: 34, y: 26 }
+const scatter = { speed: 1.6, lift: 120 }
 
 function sprite(color) {
   if (!sprites.has(color)) {
@@ -55,8 +57,8 @@ const pick = (list) => list[Math.floor(Math.random() * list.length)]
 function target() {
   const [x0, y0, x1, y1] = props.layout.particles.area
   const { x, y, width, height } = props.avoid
-  const rx = width / 2 + 34
-  const ry = height / 2 + 26
+  const rx = width / 2 + margin.x
+  const ry = height / 2 + margin.y
   let point = [x0, y0]
   for (let i = 0; i < 50; i++) {
     point = [random(x0, x1), random(y0, y1)]
@@ -189,8 +191,8 @@ watch(
     }
     for (const item of particles) {
       item.leaving = true
-      item.vx = (item.x - props.origin.x) * 1.6
-      item.vy = (item.y - props.origin.y) * 1.6 - 120
+      item.vx = (item.x - props.origin.x) * scatter.speed
+      item.vy = (item.y - props.origin.y) * scatter.speed - scatter.lift
     }
     particles.push(...spawn(true))
   },

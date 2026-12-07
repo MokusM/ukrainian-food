@@ -1,5 +1,8 @@
 import { computed } from 'vue'
 
+const farScale = 0.3
+const depthCurve = 3
+
 function project(table, angle) {
   const { x, y, size, tilt, perspective, ring } = table
   const beta = (tilt * Math.PI) / 180
@@ -21,7 +24,7 @@ export function usePlates(table, rotation, dishes, step) {
         x,
         y,
         width: table.value.plate * dish.plate.size,
-        scale: s * (0.3 + 0.7 * depth ** 3),
+        scale: s * (farScale + (1 - farScale) * depth ** depthCurve),
         depth,
       }
     }),

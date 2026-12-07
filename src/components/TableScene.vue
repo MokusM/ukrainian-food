@@ -21,6 +21,10 @@ const { dragged } = useTableDrag(scene, computed(() => props.layout.drag), compu
 
 const edges = 10
 
+const contactShape = { width: 0.92, height: 0.46, lift: 0.2, fade: 0.35 }
+const steamShape = { from: 0.75, width: 0.6, height: 0.55 }
+const farShade = { brightness: 0.42, saturation: 0.65 }
+
 const sceneStyle = computed(() => ({
   perspective: `${geometry.value.perspective}px`,
   perspectiveOrigin: `${geometry.value.x}px ${geometry.value.y}px`,
@@ -62,30 +66,33 @@ function plateStyle(plate) {
 }
 
 function contactStyle(plate) {
-  const width = plate.width * plate.scale * 0.92
+  const width = plate.width * plate.scale * contactShape.width
   return {
     width: `${width}px`,
-    height: `${width * 0.46}px`,
-    transform: `translate(${plate.x - width / 2}px, ${plate.y - width * 0.2}px)`,
-    opacity: 0.35 + plate.depth * 0.65,
+    height: `${width * contactShape.height}px`,
+    transform: `translate(${plate.x - width / 2}px, ${plate.y - width * contactShape.lift}px)`,
+    opacity: contactShape.fade + plate.depth * (1 - contactShape.fade),
   }
 }
 
-const steaming = computed(() => plates.value.filter((plate) => plate.dish.plate.steam && plate.depth > 0.75))
+const steaming = computed(() => plates.value.filter((plate) => plate.dish.plate.steam && plate.depth > steamShape.from))
 
 function steamStyle(plate) {
   const { anchor, ratio, steam } = plate.dish.plate
-  const width = plate.width * plate.scale
-  const surface = plate.y - (anchor - steam) * ratio * width
+  const size = plate.width * plate.scale
+  const width = size * steamShape.width
+  const height = size * steamShape.height
+  const surface = plate.y - (anchor - steam) * ratio * size
   return {
-    width: `${width * 0.6}px`,
-    height: `${width * 0.55}px`,
-    transform: `translate(${plate.x - width * 0.3}px, ${surface - width * 0.55}px)`,
-    opacity: (plate.depth - 0.75) * 4,
+    width: `${width}px`,
+    height: `${height}px`,
+    transform: `translate(${plate.x - width / 2}px, ${surface - height}px)`,
+    opacity: (plate.depth - steamShape.from) / (1 - steamShape.from),
   }
 }
 
-const imageFilter = (plate) => `brightness(${0.42 + 0.58 * plate.depth}) saturate(${0.65 + 0.35 * plate.depth})`
+const shade = (near, depth) => near + (1 - near) * depth
+const imageFilter = (plate) => `brightness(${shade(farShade.brightness, plate.depth)}) saturate(${shade(farShade.saturation, plate.depth)})`
 
 function choose(index) {
   if (!dragged()) select(index)

@@ -21,8 +21,10 @@ export function field(size = 11) {
 
 export function band(length, motif = 11) {
   const gap = 4
+  const border = 3
+  const bead = 5
   const step = motif + gap
-  const height = motif + 6
+  const height = motif + border * 2
   const rows = Array.from({ length: height }, () => Array(length).fill('.'))
   for (let x = 0; x < length; x++) {
     rows[0][x] = 'b'
@@ -33,14 +35,15 @@ export function band(length, motif = 11) {
     }
   }
   const star = field(motif)
-  const small = field(5)
+  const small = field(bead)
+  const beadTop = border + Math.floor((motif - bead) / 2)
   const offset = Math.floor(((length - motif) % step) / 2)
   for (let ox = offset; ox + motif <= length; ox += step) {
-    star.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') rows[y + 3][ox + x] = ch }))
-    const sx = ox + motif + Math.floor((gap - 5) / 2) + 1
-    if (sx + 5 <= length) {
+    star.forEach((row, y) => [...row].forEach((ch, x) => { if (ch !== '.') rows[y + border][ox + x] = ch }))
+    const sx = ox + motif + Math.floor((gap - bead) / 2)
+    if (sx + bead < length) {
       small.forEach((row, y) => [...row].forEach((ch, x) => {
-        if (ch !== '.') rows[y + 6][sx + x - 1] = ch === 'a' ? 'b' : 'a'
+        if (ch !== '.') rows[y + beadTop][sx + x] = ch === 'a' ? 'b' : 'a'
       }))
     }
   }
