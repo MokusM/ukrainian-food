@@ -7,7 +7,7 @@ import { brand, labels } from '@/constants/site'
 import { field } from '@/utils/stitch'
 
 const { reduced } = useMenu()
-const { progress, settle, show, reveal } = useEntrance()
+const { progress, loaded, settle, advance } = useEntrance()
 const root = ref(null)
 const motif = ref(null)
 const caption = ref(null)
@@ -42,21 +42,21 @@ const sewn = computed(() => Math.round(meter.value * crosses.length))
 const limit = 6000
 let fill = null
 let timer = 0
-let leaving = false
 
 function finish() {
   gone.value = true
 }
 
 function complete() {
-  if (leaving) return
-  leaving = true
+  if (loaded.value) return
   clearTimeout(timer)
   fill?.kill()
   meter.value = 1
-  show()
+  advance('loaded')
   settle(leave)
 }
+
+const reveal = () => advance('revealed')
 
 function leave() {
   if (reduced.value) {
@@ -74,7 +74,7 @@ function leave() {
 watch(
   progress,
   (value) => {
-    if (leaving) return
+    if (loaded.value) return
     fill?.kill()
     fill = gsap.to(meter, {
       value,

@@ -1,5 +1,6 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import { useEntrance } from '@/composables/useEntrance'
 import { useMenu } from '@/composables/useMenu'
 import { ring } from '@/utils/stitch'
 
@@ -8,7 +9,22 @@ const props = defineProps({
 })
 
 const { rotation } = useMenu()
+const { onEnter } = useEntrance()
+const glow = ref(null)
+const circles = ref(null)
 const backdrop = computed(() => props.layout.backdrop)
+
+onEnter((timeline) => {
+  const { x, y } = backdrop.value
+  timeline.from(glow.value, { scale: 0.5, opacity: 0, duration: 1.8, ease: 'power2.out' }, 0)
+  timeline.from(circles.value, {
+    scale: 1.3,
+    opacity: 0,
+    duration: 2.2,
+    ease: 'power3.out',
+    transformOrigin: `${x}px ${y}px`,
+  }, 0.05)
+})
 
 const glowStyle = computed(() => {
   const { x, y, glow } = backdrop.value
@@ -34,8 +50,8 @@ const rings = computed(() =>
 
 <template>
   <div class="backdrop" aria-hidden="true">
-    <div class="backdrop__glow" :style="glowStyle" />
-    <svg class="backdrop__rings" :width="layout.width" :height="layout.height">
+    <div ref="glow" class="backdrop__glow" :style="glowStyle" />
+    <svg ref="circles" class="backdrop__rings" :width="layout.width" :height="layout.height">
       <defs>
         <linearGradient id="ring-fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" v-bind="fade.end">
           <stop v-for="stop in fade.stops" :key="stop.offset" :offset="stop.offset" stop-color="#fff" :stop-opacity="stop.opacity" />

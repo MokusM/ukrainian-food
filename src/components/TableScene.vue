@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useEntrance } from '@/composables/useEntrance'
 import { useMenu } from '@/composables/useMenu'
 import { usePlates } from '@/composables/usePlates'
 import { useTableDrag } from '@/composables/useTableDrag'
@@ -14,7 +15,9 @@ const props = defineProps({
 })
 
 const { dishes, step, rotation, active, select } = useMenu()
+const { onEnter } = useEntrance()
 const scene = ref(null)
+const contacts = ref(null)
 const geometry = computed(() => props.layout.table)
 const plates = usePlates(geometry, rotation, dishes, step)
 const { dragged } = useTableDrag(scene, computed(() => props.layout.drag), computed(() => props.scale))
@@ -94,6 +97,20 @@ function steamStyle(plate) {
 const shade = (near, depth) => (near + (1 - near) * depth).toFixed(2)
 const imageFilter = (plate) => `brightness(${shade(farShade.brightness, plate.depth)}) saturate(${shade(farShade.saturation, plate.depth)})`
 
+onEnter((timeline) => {
+  const { x, y } = geometry.value
+  timeline.from(scene.value, {
+    y: 160,
+    scale: 0.82,
+    opacity: 0,
+    duration: 1.8,
+    ease: 'power3.out',
+    transformOrigin: `${x}px ${y}px`,
+  }, 0.1)
+  timeline.from(scene.value.querySelectorAll('.plate__drop'), { y: -90, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.08 }, 0.55)
+  timeline.from(contacts.value, { opacity: 0, duration: 0.9, ease: 'power1.out' }, 0.7)
+})
+
 function choose(index) {
   if (!dragged()) select(index)
 }
@@ -119,7 +136,7 @@ function choose(index) {
       >
     </div>
     <div class="scene__light" :style="lightStyle" />
-    <div class="scene__contacts">
+    <div ref="contacts" class="scene__contacts">
       <span v-for="plate in plates" :key="`contact-${plate.dish.id}`" class="scene__contact" :style="contactStyle(plate)" />
     </div>
     <button

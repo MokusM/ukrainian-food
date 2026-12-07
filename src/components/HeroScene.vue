@@ -17,7 +17,6 @@ import { useParallax } from '@/composables/useParallax'
 import { useAutoplay } from '@/composables/useAutoplay'
 import { useEntrance } from '@/composables/useEntrance'
 import { frontPlate } from '@/composables/usePlates'
-import { outward } from '@/utils/outward'
 
 const root = ref(null)
 const visible = ref(true)
@@ -25,11 +24,10 @@ const focused = ref(false)
 const menuOpen = ref(false)
 const { width, mobile, layout, scale, frame } = useLayout(root)
 const { dishes, dish, active, neighbours, reduced, still, next, prev, select, intro } = useMenu()
-const { loaded, revealed, wait, decodeImage, decodeSource } = useEntrance()
-const staged = ref(false)
-const entered = ref(false)
+const { loaded, revealed, staged, entered, advance, wait, decodeImage, decodeSource, compose } = useEntrance()
 const layers = useIngredients(dish, neighbours, layout)
 const controls = ref(null)
+const band = ref(null)
 const pointer = useParallax(root, computed(() => !reduced.value && !still.value))
 const { playing, toggle } = useAutoplay(
   computed(() => visible.value && staged.value && !focused.value && !menuOpen.value),
@@ -69,58 +67,17 @@ function collect() {
 function enter() {
   intro()
   if (reduced.value || still.value) {
-    staged.value = true
-    entered.value = true
+    advance('entered')
     return
   }
-  const { table, backdrop, width: wide, height: tall } = layout.value
-  const reach = Math.max(wide, tall) * 0.7
   entrance = gsap.context(() => {
     const timeline = gsap.timeline({
       defaults: { clearProps: 'transform,opacity' },
-      onComplete: () => { entered.value = true },
+      onComplete: () => advance('entered'),
     })
-    timeline.from('.backdrop__glow', { scale: 0.5, opacity: 0, duration: 1.8, ease: 'power2.out' }, 0)
-    timeline.from('.backdrop__rings', {
-      scale: 1.3,
-      opacity: 0,
-      duration: 2.2,
-      ease: 'power3.out',
-      transformOrigin: `${backdrop.x}px ${backdrop.y}px`,
-    }, 0.05)
-    timeline.from('.scene', {
-      y: 160,
-      scale: 0.82,
-      opacity: 0,
-      duration: 1.8,
-      ease: 'power3.out',
-      transformOrigin: `${table.x}px ${table.y}px`,
-    }, 0.1)
-    timeline.from('.hero__band', { yPercent: 100, duration: 1.1, ease: 'power3.out' }, 0.25)
-    timeline.from('.plate__drop', { y: -90, opacity: 0, duration: 0.9, ease: 'back.out(1.6)', stagger: 0.08 }, 0.55)
-    timeline.from('.scene__contacts', { opacity: 0, duration: 0.9, ease: 'power1.out' }, 0.7)
-    timeline.call(() => { staged.value = true }, null, 0.75)
-    timeline.from('.info--back .info__char', { yPercent: 110, duration: 0.8, ease: 'power3.out', stagger: 0.045 }, 0.95)
-    timeline.from('.info--front .info__fade', { y: 22, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.07 }, 1.1)
-    root.value.querySelectorAll('.layer').forEach((layer) => {
-      const flies = [...layer.querySelectorAll('.piece__fly')]
-      if (!flies.length) return
-      const starts = flies.map((fly) => outward(fly, origin.value, reach))
-      timeline.fromTo(
-        flies,
-        { x: (i) => starts[i].x, y: (i) => starts[i].y, scale: 1.7, opacity: 0 },
-        { x: 0, y: 0, scale: 1, opacity: 1, duration: 1.5, ease: 'power3.out', stagger: 0.05 },
-        1,
-      )
-    })
-    timeline.from('.header__logo, .header__link, .header__menu', {
-      y: -22,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power2.out',
-      stagger: 0.07,
-    }, 1.1)
-    timeline.from('.controls > *', { y: 26, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 1.25)
+    timeline.from(band.value.$el, { yPercent: 100, duration: 1.1, ease: 'power3.out' }, 0.25)
+    timeline.call(() => advance('staged'), null, 0.75)
+    compose(timeline)
   }, root.value)
 }
 
@@ -128,7 +85,7 @@ watch(revealed, (value) => value && enter())
 
 onMounted(() => {
   collect()
-  if (revealed.value) staged.value = true
+  if (revealed.value) advance('staged')
 })
 
 onBeforeUnmount(() => entrance?.revert())
@@ -219,7 +176,7 @@ onKeyStroke('ArrowLeft', (event) => plain(event) && visible.value && staged.valu
         @toggle="toggle"
       />
     </div>
-    <StitchBand class="hero__band" :width="width" :cell="cell" :dish="dish" :waiting="!revealed" />
+    <StitchBand ref="band" class="hero__band" :width="width" :cell="cell" :dish="dish" :waiting="!revealed" />
   </section>
 </template>
 

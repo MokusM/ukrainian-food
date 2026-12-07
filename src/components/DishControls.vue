@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { useEntrance } from '@/composables/useEntrance'
 import { labels } from '@/constants/site'
 
 defineProps({
@@ -10,13 +11,19 @@ defineProps({
 
 defineEmits(['prev', 'next', 'select', 'toggle'])
 
+const root = ref(null)
 const bar = ref(null)
+const { onEnter } = useEntrance()
+
+onEnter((timeline) => {
+  timeline.from(root.value.children, { y: 26, opacity: 0, duration: 0.8, ease: 'power2.out', stagger: 0.08 }, 1.25)
+})
 
 defineExpose({ bar })
 </script>
 
 <template>
-  <nav class="controls" :aria-label="labels.dishes">
+  <nav ref="root" class="controls" :aria-label="labels.dishes">
     <div class="controls__arrows">
       <button class="controls__arrow" :aria-label="labels.prev" @click="$emit('prev')">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6" /></svg>

@@ -1,6 +1,7 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import gsap from 'gsap'
+import { useEntrance } from '@/composables/useEntrance'
 import { useTitleWidth } from '@/composables/useTitleWidth'
 import { pad } from '@/utils/format'
 
@@ -14,7 +15,17 @@ const props = defineProps({
   announce: { type: Boolean, default: true },
 })
 
+const root = ref(null)
+const { onEnter } = useEntrance()
 const chars = computed(() => [...props.dish.name])
+
+onEnter((timeline) => {
+  if (props.part === 'back') {
+    timeline.from(root.value.querySelectorAll('.info__char'), { yPercent: 110, duration: 0.8, ease: 'power3.out', stagger: 0.045 }, 0.95)
+  } else {
+    timeline.from(root.value.querySelectorAll('.info__fade'), { y: 22, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.07 }, 1.1)
+  }
+})
 const titleWidth = useTitleWidth(() => props.dish.name)
 
 const titleSize = computed(() => {
@@ -45,7 +56,7 @@ function leave(el, done) {
 </script>
 
 <template>
-  <section class="info" :class="`info--${part}`" :aria-live="announce ? 'polite' : 'off'">
+  <section ref="root" class="info" :class="`info--${part}`" :aria-live="announce ? 'polite' : 'off'">
     <Transition :css="false" @enter="enter" @leave="leave">
       <div :key="dish.id" class="info__body">
         <p class="info__count info__fade">{{ pad(index + 1) }} / {{ pad(count) }}<span class="info__place"> · {{ dish.place }}</span></p>

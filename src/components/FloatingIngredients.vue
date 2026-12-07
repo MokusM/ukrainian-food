@@ -1,5 +1,7 @@
 <script setup>
+import { ref } from 'vue'
 import gsap from 'gsap'
+import { useEntrance } from '@/composables/useEntrance'
 import { parallax } from '@/constants/scene'
 import { outward } from '@/utils/outward'
 
@@ -11,9 +13,27 @@ const props = defineProps({
   reduced: { type: Boolean, default: false },
 })
 
+const root = ref(null)
+const { onEnter } = useEntrance()
+
 function pieces(el) {
   return [...el.querySelectorAll('.piece__fly')]
 }
+
+const reachOf = (el) => Math.max(el.offsetWidth, el.offsetHeight) * 0.7
+
+function arrival(list, reach) {
+  const starts = list.map((fly) => outward(fly, props.origin, reach))
+  return [
+    { x: (i) => starts[i].x, y: (i) => starts[i].y, scale: 1.7, opacity: 0 },
+    { x: 0, y: 0, scale: 1, opacity: 1, duration: 1.5, ease: 'power3.out', stagger: 0.05 },
+  ]
+}
+
+onEnter((timeline) => {
+  const list = pieces(root.value)
+  if (list.length) timeline.fromTo(list, ...arrival(list, reachOf(root.value)), 1)
+})
 
 function enter(el, done) {
   const list = pieces(el)
@@ -21,28 +41,8 @@ function enter(el, done) {
     gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.4, onComplete: done })
     return
   }
-  const reach = Math.max(el.offsetWidth, el.offsetHeight) * 0.7
-  const starts = list.map((fly) => outward(fly, props.origin, reach))
-  gsap.fromTo(
-    list,
-    {
-      x: (i) => starts[i].x,
-      y: (i) => starts[i].y,
-      scale: 1.7,
-      opacity: 0,
-    },
-    {
-      x: 0,
-      y: 0,
-      scale: 1,
-      opacity: 1,
-      duration: 1.5,
-      ease: 'power3.out',
-      delay: 0.35,
-      stagger: 0.05,
-      onComplete: done,
-    },
-  )
+  const [from, to] = arrival(list, reachOf(el))
+  gsap.fromTo(list, from, { ...to, delay: 0.35, onComplete: done })
 }
 
 function leave(el, done) {
@@ -83,6 +83,7 @@ function floatStyle(item) {
 
 <template>
   <div
+    ref="root"
     class="layer"
     :class="`layer--${depth}`"
     :style="{ '--depth': parallax[depth] }"

@@ -1,10 +1,23 @@
 <script setup>
 import { ref } from 'vue'
 import { onKeyStroke } from '@vueuse/core'
+import { useEntrance } from '@/composables/useEntrance'
 import { brand, labels, nav } from '@/constants/site'
 
 const open = defineModel('open', { type: Boolean, default: false })
+const root = ref(null)
 const toggle = ref(null)
+const { onEnter } = useEntrance()
+
+onEnter((timeline) => {
+  timeline.from(root.value.querySelectorAll('.header__logo, .header__link, .header__menu'), {
+    y: -22,
+    opacity: 0,
+    duration: 0.8,
+    ease: 'power2.out',
+    stagger: 0.07,
+  }, 1.1)
+})
 
 onKeyStroke('Escape', () => {
   if (!open.value) return
@@ -14,7 +27,7 @@ onKeyStroke('Escape', () => {
 </script>
 
 <template>
-  <header class="header" :class="{ 'header--open': open }">
+  <header ref="root" class="header" :class="{ 'header--open': open }">
     <a class="header__logo" href="#">{{ brand }}</a>
     <nav id="site-nav" class="header__nav">
       <a
