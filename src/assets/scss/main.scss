@@ -1,3 +1,5 @@
+@use 'fonts';
+
 *,
 *::before,
 *::after {
@@ -76,6 +78,7 @@ img {
   width: 1px;
   height: 1px;
   overflow: hidden;
+  font-weight: inherit;
   white-space: nowrap;
   clip-path: inset(50%);
 }
