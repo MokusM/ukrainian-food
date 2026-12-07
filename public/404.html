@@ -150,7 +150,7 @@
     <p class="text">Можливо, посилання застаріло або в адресі помилка. Повертайтеся до столу — там шість страв і шість країв.</p>
     <a class="back" href="/ukrainian-food/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
-      Повернутися до столу
+      <span>Повернутися до столу</span>
     </a>
   </main>
   <svg class="band" aria-hidden="true">
@@ -165,5 +165,16 @@
     </defs>
     <rect width="100%" height="100%" fill="url(#band)"/>
   </svg>
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      document.documentElement.lang = 'en'
+      document.title = 'Page not found — Zastillia'
+      document.querySelector('.logo').textContent = 'Zastillia'
+      document.querySelector('.title').textContent = 'That dish isn’t on the menu'
+      document.querySelector('.text').textContent = 'The link may be out of date, or there’s a typo in the address. Head back to the table: six dishes from six regions are waiting.'
+      document.querySelector('.back span').textContent = 'Back to the table'
+      document.querySelectorAll('.logo, .back').forEach((link) => (link.href = '/ukrainian-food/?lang=en'))
+    }
+  </script>
 </body>
 </html>

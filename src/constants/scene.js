@@ -1,11 +1,19 @@
+import { language } from '@/utils/language'
+
 export const tables = {
   cloth: {
     image: 'cloth',
-    alt: 'Круглий стіл під лляною скатертиною з червоно-чорною вишивкою хрестиком',
+    alt: {
+      uk: 'Круглий стіл під лляною скатертиною з червоно-чорною вишивкою хрестиком',
+      en: 'A round table under a linen tablecloth with red and black cross-stitch embroidery',
+    }[language],
   },
   rushnyk: {
     image: 'rushnyk',
-    alt: 'Дубовий круглий стіл з вишитим рушником посередині',
+    alt: {
+      uk: 'Дубовий круглий стіл з вишитим рушником посередині',
+      en: 'A round oak table with an embroidered rushnyk towel across the middle',
+    }[language],
   },
 }
 

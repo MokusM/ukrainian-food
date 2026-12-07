@@ -1,10 +1,18 @@
-export const dishes = [
+import { language } from '@/utils/language'
+
+const menu = [
   {
     id: 'borshch',
     name: 'Борщ',
     place: 'Полтавщина',
     description: 'Буряк, томлений із часником, кислинка капусти й ложка сметани. Подаємо з часниковими пампушками.',
     ingredients: ['буряк', 'капуста', 'часник', 'сметана', 'кріп'],
+    en: {
+      name: 'Borshch',
+      place: 'Poltava region',
+      description: 'Beets braised with garlic, tangy cabbage and a spoonful of sour cream. Served with garlic pampushky buns.',
+      ingredients: ['beets', 'cabbage', 'garlic', 'sour cream', 'dill'],
+    },
     colors: { dish: '#a3162f', deep: '#3a0612', text: '#f6e7d2', thread: '#a3162f', ink: '#1d1012' },
     plate: { size: 0.86, anchor: 0.9, ratio: 0.796, steam: 0.25 },
     pieces: ['beet-half', 'pampushka', 'sour-cream-spoon', 'garlic-clove', 'bay-leaf', 'beet', 'dill', 'garlic-clove-small', 'garlic-bulb'],
@@ -18,6 +26,13 @@ export const dishes = [
     place: 'Черкащина',
     description: 'Тонке тісто, кисла вишня всередині й сік, що проступає крізь шов. Зверху — сметана й цукор.',
     ingredients: ['вишня', 'тісто', 'цукор', 'сметана'],
+    en: {
+      name: 'Varenyky',
+      note: 'with cherries',
+      place: 'Cherkasy region',
+      description: 'Thin dough, tart cherries inside and juice seeping through the seam. Topped with sour cream and sugar.',
+      ingredients: ['cherries', 'dough', 'sugar', 'sour cream'],
+    },
     colors: { dish: '#6b1840', deep: '#22061a', text: '#f6e7d2', thread: '#9c1238', ink: '#1d1012' },
     plate: { size: 0.92, anchor: 0.7, ratio: 0.576, steam: 0.4 },
     pieces: ['cherries-pair', 'varenyk', 'varenyk-sugar', 'cherry', 'cherry-half', 'cherries-branch', 'mint', 'sugar-cube', 'cherries'],
@@ -30,6 +45,12 @@ export const dishes = [
     place: 'Житомирщина',
     description: 'Терта картопля з цибулею, підсмажена до хрусткого краю. До них — сметана й шкварки.',
     ingredients: ['картопля', 'цибуля', 'сметана', 'шкварки'],
+    en: {
+      name: 'Deruny',
+      place: 'Zhytomyr region',
+      description: 'Potato pancakes: grated potato and onion, fried to a crisp edge. Served with sour cream and cracklings.',
+      ingredients: ['potatoes', 'onion', 'sour cream', 'cracklings'],
+    },
     colors: { dish: '#d8962a', deep: '#bc8032', ground: '#c98a24', text: '#2a1606', thread: '#a3162f', ink: '#2a1606', shade: 0.1, fade: 0 },
     plate: { size: 0.96, anchor: 0.7, ratio: 0.648, steam: 0.35 },
     pieces: ['potato-half', 'deruny', 'sour-cream-spoon', 'cracklings', 'onion-half', 'potato', 'spring-onion', 'deruny-crisp', 'onion'],
@@ -42,6 +63,12 @@ export const dishes = [
     place: 'Галичина',
     description: 'Рис і м’ясо в капустяному листі, тушковані з морквою, цибулею й томатом до м’якості.',
     ingredients: ['капуста', 'рис', 'м’ясо', 'морква', 'томат'],
+    en: {
+      name: 'Holubtsi',
+      place: 'Galicia',
+      description: 'Cabbage rolls: rice and meat wrapped in cabbage leaves, stewed with carrot, onion and tomato until tender.',
+      ingredients: ['cabbage', 'rice', 'meat', 'carrots', 'tomato'],
+    },
     colors: { dish: '#3f622e', deep: '#16280f', text: '#f6e7d2', thread: '#a3162f', ink: '#1d1012' },
     plate: { size: 0.92, anchor: 0.7, ratio: 0.67, steam: 0.4 },
     pieces: ['cabbage-leaf', 'holubets', 'tomato-half', 'carrot-slice', 'bay-leaf-dry', 'tomato', 'carrot', 'onion-half', 'onion'],
@@ -54,6 +81,12 @@ export const dishes = [
     place: 'Святвечір',
     description: 'Пшениця, мак, мед, горіхи й родзинки. Нею починають вечерю з дванадцяти страв.',
     ingredients: ['пшениця', 'мак', 'мед', 'горіхи', 'родзинки'],
+    en: {
+      name: 'Kutia',
+      place: 'Christmas Eve',
+      description: 'Wheat berries, poppy seeds, honey, walnuts and raisins. The twelve-dish Christmas Eve supper begins with it.',
+      ingredients: ['wheat', 'poppy seeds', 'honey', 'walnuts', 'raisins'],
+    },
     colors: { dish: '#23315c', deep: '#0a0f22', text: '#f6e7d2', thread: '#c0263a', ink: '#141a33' },
     plate: { size: 0.86, anchor: 0.9, ratio: 0.796 },
     pieces: ['walnut-kernel', 'raisins-golden', 'honey-spoon', 'walnut', 'wheat', 'raisins'],
@@ -66,6 +99,12 @@ export const dishes = [
     place: 'Закарпаття',
     description: 'Солене з часником і паприкою, нарізане тонко. До нього — житній хліб, зелена цибуля й гострий перець.',
     ingredients: ['сало', 'часник', 'паприка', 'житній хліб'],
+    en: {
+      name: 'Salo',
+      place: 'Transcarpathia',
+      description: 'Cured pork fat with garlic and paprika, sliced thin. With rye bread, green onions and hot peppers.',
+      ingredients: ['salo', 'garlic', 'paprika', 'rye bread'],
+    },
     colors: { dish: '#2a211c', deep: '#0c0907', text: '#f6e7d2', thread: '#b3202f', ink: '#0c0907' },
     plate: { size: 0.94, anchor: 0.72, ratio: 0.695 },
     pieces: ['salo-paprika', 'rye-bread', 'salo-slice', 'chili', 'garlic-clove-bare', 'spring-onion', 'garlic-clove-wide'],
@@ -73,3 +112,5 @@ export const dishes = [
     crumbs: ['#f4f1ea', '#1a1411', '#a8341c', '#6f8f3a'],
   },
 ]
+
+export const dishes = menu.map((dish) => (language === 'en' ? { ...dish, ...dish.en } : dish))

@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useElementSize } from '@vueuse/core'
 import { mobileQuery } from '@/composables/useLayout'
+import { labels } from '@/constants/site'
 import { gsap } from '@/utils/gsap'
 
 const props = defineProps({
@@ -105,7 +106,7 @@ onBeforeUnmount(() => context?.revert())
       <p class="chapter__lead">{{ story.lead }}</p>
       <p v-for="text in story.text" :key="text" class="chapter__text">{{ text }}</p>
       <dl class="chapter__serve">
-        <dt>Як подають</dt>
+        <dt>{{ labels.serve }}</dt>
         <dd>{{ story.serve }}</dd>
       </dl>
     </div>

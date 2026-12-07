@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Застілля — українська кухня</title>
   <meta name="description" content="Застілля: борщ, вареники, деруни, голубці, кутя й сало на одному святковому столі.">
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'en') {
+      document.documentElement.lang = 'en'
+      document.title = 'Zastillia — Ukrainian cuisine'
+      document.querySelector('meta[name="description"]').content = 'Zastillia: borshch, varenyky, deruny, holubtsi, kutia and salo on one festive table.'
+    }
+  </script>
   <meta name="theme-color" content="#3a0612">
   <link rel="canonical" href="https://mokusm.github.io/ukrainian-food/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">

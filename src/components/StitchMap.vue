@@ -98,7 +98,7 @@ useIntersectionObserver(
                 <path d="M2 2L8 8M8 2L2 8" :stroke="color(dish.id)" />
               </svg>
               <span class="atlas__name">{{ dish.name }}</span>
-              <span class="atlas__place">{{ dish.id === everywhere ? 'уся Україна' : dish.place }}</span>
+              <span class="atlas__place">{{ dish.id === everywhere ? atlas.everywhere : dish.place }}</span>
             </a>
           </li>
         </ul>
